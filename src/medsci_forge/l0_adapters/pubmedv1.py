@@ -1,6 +1,6 @@
 """Offline PubMed ESearch replay; ESummary titles may be resolved separately."""
 import json
-from .replayv1 import counts, literature, replay
+from .replayv1 import counts, literature, literature_filters, replay
 
 URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 
@@ -22,15 +22,19 @@ def parse(query, raw):
     return counts(query, "PubMed", int(row["count"]), [dict(identifier=i) for i in row["idlist"]])
 
 
-def fetch(query, transport, cache=None):
+def request(query):
     if "ids" in query:
         ids = query["ids"]
         if not ids or not all(isinstance(i, str) and i.isascii() and i.isdigit() and int(i) > 0 for i in ids):
             raise ValueError("expected PubMed identifiers")
-        return [replay("PubMed", URL.replace("esearch", "esummary"),
-                       dict(db="pubmed", retmode="json", id=",".join(ids)), transport, parse, query, cache)]
-    def parameters(term, start, end, category):
-        design = 'review[pt]' if category == "review" else '(journal article[pt] NOT (review[pt] OR editorial[pt] OR comment[pt] OR letter[pt]))'
-        return dict(db="pubmed", retmode="json", term=f"({term}) AND {design}",
-                    datetype="pdat", mindate=start or "1000-01-01", maxdate=end)
-    return literature(query, transport, cache, "PubMed", URL, parameters, parse)
+        return URL.replace("esearch", "esummary"), dict(db="pubmed", retmode="json", id=",".join(ids))
+    term, start, end, category = literature_filters(query)
+    design = 'review[pt]' if category == "review" else '(journal article[pt] NOT (review[pt] OR editorial[pt] OR comment[pt] OR letter[pt]))'
+    return URL, dict(db="pubmed", retmode="json", term=f"({term}) AND {design}",
+                datetype="pdat", mindate=start, maxdate=end)
+
+
+def fetch(query, transport, cache=None):
+    if "ids" in query:
+        return [replay("PubMed", *request(query), transport, parse, query, cache)]
+    return literature(query, transport, cache, "PubMed", request, parse)

@@ -164,3 +164,46 @@ def test_ingest_rederives_facts(ledger, change):
         ledger.ingest(result)
     with ledger.connect() as db:
         assert db.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("kind", ["curated_database", "review_or_secondary"])
+def test_unknown_polarity_secondary(kind):
+    from tests.policy.reviewv1 import claim, edge
+    negative = claim(kind=kind, direction="decrease", id="CLM-negative")
+    positive = claim(kind=kind, id="CLM-positive")
+    report = edge(negative, polarity="unknown")
+    assert report["grade"] == "asserted_only"
+    assert report["supporting"] == [negative.id]
+    for other in (positive, claim()):
+        conflict = edge(negative, other, polarity="unknown")
+        assert conflict["grade"] == "contested"
+        assert conflict["opposing"] == [negative.id]
+
+
+@pytest.mark.parametrize("scenario,exists,status,outcome", [
+    ("unavailable", "resolved", 503, "http_503"), ("ok", "unverified", 200, "ok"),
+    ("unavailable", "unverified", 503, "http_429"), ("timeout", "unverified", 503, "TimeoutError"),
+    ("unavailable", "unverified", 0, "http_503"), ("zero", "resolved", 200, "ok"),
+])
+def test_response_metadata_consistency(ledger, scenario, exists, status, outcome):
+    from dataclasses import replace
+    result = fixture(CASES[0], scenario)[0]
+    source = result.source.model_copy(update=dict(exists=exists, retrieval_outcome=outcome))
+    with pytest.raises(ValueError, match="^response metadata mismatch$"):
+        ledger.ingest(replace(result, source=source, http_status=status, outcome=outcome))
+    with ledger.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("index,key,value", [(0,"window","5y"), (1,"window","5y"),
+                                             (0,"category","review"), (1,"category","review"),
+                                             (2,"subject","different")])
+def test_query_matches_recorded_request(ledger, index, key, value):
+    from dataclasses import replace
+    result = fixture(CASES[index])[0]
+    facts = tuple(f.model_copy(update={"fields": f.fields | {key: value}})
+                  if f.kind == "literature_count" else f for f in result.facts)
+    with pytest.raises(ValueError, match="^query does not match request$"):
+        ledger.ingest(replace(result, query=result.query | {key: value}, facts=facts))
+    with ledger.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 0

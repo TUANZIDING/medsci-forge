@@ -150,21 +150,26 @@ def assess_edge(edge, claims, rules):
         else:
             observations.append(c)
     expected = {"activation": 1, "inhibition": -1, "unknown": 0}[edge.polarity]
+    secondary = ("review_or_secondary", "curated_database")
     if not expected:
-        signs = {sign(c) for c in observations if c.evidence_type not in ("review_or_secondary", "curated_database")} - {0}
-        expected = -1 if signs == {-1} else 1
+        signs = {sign(c) for c in observations if c.evidence_type not in secondary} - {0}
+        if signs:
+            expected = -1 if signs == {-1} else 1
+        elif {sign(c) for c in observations if c.evidence_type in secondary} >= {-1, 1}:
+            # Use increase as the reporting reference only when both directions occur.
+            expected = 1
     supporting, opposing, unsigned = [], [], []
     for c in observations:
-        if c.evidence_type in ("review_or_secondary", "curated_database") and not sign(c):
+        if c.evidence_type in secondary and (not expected or not sign(c)):
             supporting.append(c)
         elif c.evidence_type == "direct_biochemical" and c.direction == "undetermined":
             if edge.relation == "interaction" and edge.polarity == "unknown":
                 supporting.append(c)
             else:
                 unsigned.append(c)
-        elif sign(c) == expected:
+        elif expected and sign(c) == expected:
             supporting.append(c)
-        elif sign(c) == -expected or c.null_class == "informative_null":
+        elif (expected and sign(c) == -expected) or c.null_class == "informative_null":
             opposing.append(c)
         else:
             excluded[c.id] = "non_informative_null" if c.null_class else "undetermined_direction"

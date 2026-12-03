@@ -37,12 +37,16 @@ def parse(query, raw):
     return [("curated_interaction", fields) for _, fields in interactions(query, raw)]
 
 
-def fetch(query, transport, cache=None):
+def request(query):
     if query["resource"] not in {"Reactome", "SIGNOR"}:
         raise ValueError("unsupported curated resource")
     params = dict(sources=query["subject"], resources=query["resource"], license="commercial",
                   fields="sources,references,evidences", format="json")
-    result = replay("OmniPath", URL, params, transport, parse, query, cache)
+    return URL, params
+
+
+def fetch(query, transport, cache=None):
+    result = replay("OmniPath", *request(query), transport, parse, query, cache)
     excerpts = {fields["locator"]: text for text, fields in interactions(query, result.raw)} if result.facts else {}
     passages = tuple(Passage(source=result.source.id, locator=f.fields["locator"],
                              excerpt=excerpts[f.fields["locator"]], access="fulltext") for f in result.facts)

@@ -25,6 +25,9 @@ def parse(query, raw):
     return list(rows(query, raw))
 
 
+def request(query):
+    return query["file"], {k: query[k] for k in ("sha256", "gene", "level")}
+
+
 def fetch(query, transport, cache=None):
-    return [replay("Human Protein Atlas", query["file"], {k:query[k] for k in ("sha256","gene","level")},
-                   transport, parse, query, cache)]
+    return [replay("Human Protein Atlas", *request(query), transport, parse, query, cache)]

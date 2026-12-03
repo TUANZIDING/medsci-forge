@@ -59,12 +59,16 @@ def parse(query, raw):
     return list(rows(query, raw))
 
 
-def fetch(query, transport, cache=None):
+def request(query):
     if "term" in query:
         document = """query Search($term:String!) {search(queryString:$term,entityNames:["target","disease"],
           page:{index:0,size:25}) {hits {object {... on Target {id approvedSymbol}
                                                ... on Disease {id name}}}}}"""
         params = dict(query=document, variables=json.dumps({"term":query["term"]}))
-        return [replay("Open Targets", URL, params, transport, parse, query, cache)]
+        return URL, params
     params = dict(query=DOCUMENT, variables=json.dumps({"gene":query["gene"], "disease":query["disease"]}, sort_keys=True))
-    return [replay("Open Targets", URL, params, transport, parse, query, cache)]
+    return URL, params
+
+
+def fetch(query, transport, cache=None):
+    return [replay("Open Targets", *request(query), transport, parse, query, cache)]

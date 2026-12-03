@@ -1,6 +1,6 @@
 """Europe PMC search and OA full text. Adapted endpoint from VeriBench 75b16df src/workers/fulltext_reader.py."""
 import json
-from .replayv1 import counts, literature, replay
+from .replayv1 import counts, literature, literature_filters, replay
 from dataclasses import replace
 from .literaturev1 import normalized_id, read_jats
 
@@ -18,19 +18,24 @@ def parse(query, raw):
     return counts(query, "Europe PMC", int(row["hitCount"]), bibliography)
 
 
-def fetch(query, transport, cache=None):
+def request(query):
     if "fulltext" in query:
         kind, identifier = normalized_id(query["fulltext"])
         if kind != "pmcid":
             raise ValueError("OA full text requires a PMCID")
-        result = replay("Europe PMC", ROOT + "/" + identifier + "/fullTextXML", {}, transport, parse, query, cache)
+        return ROOT + "/" + identifier + "/fullTextXML", {}
+    term, start, end, category = literature_filters(query)
+    design = 'PUB_TYPE:review' if category == "review" else '(PUB_TYPE:"journal article" NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter))'
+    return ROOT + "/search", dict(query=f"({term}) AND {design} AND FIRST_PDATE:[{start} TO {end}]", format="json")
+
+
+def fetch(query, transport, cache=None):
+    if "fulltext" in query:
+        result = replay("Europe PMC", *request(query), transport, parse, query, cache)
         if result.outcome != "ok":
             return [result]
-        source = read_jats(result.raw, [identifier]).model_copy(update=dict(request_url=result.source.request_url,
-            retrieval_outcome=result.outcome, acquired_at=result.source.acquired_at, data_version=result.source.data_version))
+        source = read_jats(result.raw, [query["fulltext"]]).model_copy(update=dict(request_url=result.source.request_url,
+            retrieval_outcome=result.outcome, exists=result.source.exists, acquired_at=result.source.acquired_at, data_version=result.source.data_version))
         facts = tuple(f.model_copy(update={"source":source.id}) for f in result.facts)
         return [replace(result, source=source, facts=facts)]
-    def parameters(term, start, end, category):
-        design = 'PUB_TYPE:review' if category == "review" else '(PUB_TYPE:"journal article" NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter))'
-        return dict(query=f"({term}) AND {design} AND FIRST_PDATE:[{start or '1000-01-01'} TO {end}]", format="json")
-    return literature(query, transport, cache, "Europe PMC", ROOT + "/search", parameters, parse)
+    return literature(query, transport, cache, "Europe PMC", request, parse)
