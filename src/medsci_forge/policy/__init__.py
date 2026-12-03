@@ -18,7 +18,28 @@ class ContextRules(Contract):
         return fields
 
     def differences(self, left, right):
-        return [key for key in self.required if getattr(left, key).casefold() != getattr(right, key).casefold()]
+        delta = []
+        for key in self.required:
+            a, b = getattr(left, key), getattr(right, key)
+            if key == "disease_or_model" and left.ontology_id and right.ontology_id:
+                a, b = left.ontology_id.replace("_", ":"), right.ontology_id.replace("_", ":")
+            if a.casefold() != b.casefold():
+                delta.append(key)
+        return delta
+
+
+def entity_keys(names, species, claims, unresolved):
+    aliases = getattr(claims, "aliases", {})
+    values = []
+    for name in names:
+        if name is None:
+            values.append(None)
+            continue
+        standard = aliases.get((species.casefold(), name.casefold()))
+        if standard is None:
+            unresolved.add(name)
+        values.append(standard or name)
+    return tuple(values)
 
 
 def exclusion(c, claims):
@@ -59,10 +80,12 @@ class EdgeAssessment(Contract):
     ignored_events: dict[str, str]
     provisional_reasons: dict[str, tuple[str, ...]]
 
+    unresolved_entity: tuple[str, ...] = ()
+
     @property
     def grade(self):
         kinds = {c.evidence_type for c in self.supporting}
-        primary = kinds - {"review_or_secondary"}
+        primary = kinds - {"review_or_secondary", "curated_database"}
         if self.opposing:
             return "contested" if kinds else "contradicted"
         if "direct_biochemical" in kinds or (self.unsigned and PERTURBATIONS & kinds):
@@ -78,7 +101,8 @@ class EdgeAssessment(Contract):
         return "asserted_only" if kinds else "insufficient_evidence"
 
     def report(self):
-        return dict(grade=self.grade, supporting=[c.id for c in self.supporting],
+        return dict(grade=self.grade, unresolved_entity=list(self.unresolved_entity),
+                    primary_extraction_queue=sorted({pmid for c in self.supporting if c.evidence_type == "curated_database" for pmid in c.primary_pmids}), supporting=[c.id for c in self.supporting],
                     opposing=[c.id for c in self.opposing],
                     excluded=self.excluded, ignored_events=self.ignored_events,
                     provisional_reasons={k: list(v) for k,v in self.provisional_reasons.items()},
@@ -89,12 +113,17 @@ class EdgeAssessment(Contract):
 
 
 def assess_edge(edge, claims, rules):
+    unresolved = set()
+    target = entity_keys((edge.subject, edge.object), edge.context.species, claims, unresolved)
     observations = []
     excluded = dict(getattr(claims, "excluded", {}))
     for c in claims:
         reason = exclusion(c, claims)
         if not reason:
-            if (c.intervened_or_observed, c.readout) != (edge.subject, edge.object):
+            pair = entity_keys((c.intervened_or_observed, c.readout), c.context.species, claims, unresolved)
+            if c.context.species.casefold() != edge.context.species.casefold():
+                reason = "context_mismatch:" + ",".join(rules.differences(c.context, edge.context))
+            elif pair != target:
                 reason = "entity_mismatch"
             elif c.evidence_type == "rescue_or_epistasis":
                 reason = "rescue_not_edge_evidence"
@@ -106,11 +135,11 @@ def assess_edge(edge, claims, rules):
             observations.append(c)
     expected = {"activation": 1, "inhibition": -1, "unknown": 0}[edge.polarity]
     if not expected:
-        signs = {sign(c) for c in observations if c.evidence_type != "review_or_secondary"} - {0}
+        signs = {sign(c) for c in observations if c.evidence_type not in ("review_or_secondary", "curated_database")} - {0}
         expected = -1 if signs == {-1} else 1
     supporting, opposing, unsigned = [], [], []
     for c in observations:
-        if c.evidence_type == "review_or_secondary":
+        if c.evidence_type in ("review_or_secondary", "curated_database"):
             supporting.append(c)
         elif c.evidence_type == "direct_biochemical" and c.direction == "undetermined":
             if edge.relation == "interaction" and edge.polarity == "unknown":
@@ -126,11 +155,14 @@ def assess_edge(edge, claims, rules):
     ids = [c.id for c in (*supporting, *opposing, *unsigned)]
     ignored = {eid: reason for c in claims for eid, reason in getattr(c, "ignored_events", {}).items()}
     reasons = {c.id: c.provisional_reasons for c in claims if c.id in ids and getattr(c, "provisional_reasons", ())}
-    return EdgeAssessment(ignored_events=ignored, provisional_reasons=reasons, supporting=supporting, opposing=opposing, unsigned=unsigned, excluded=excluded,
+    return EdgeAssessment(unresolved_entity=sorted(unresolved), ignored_events=ignored, provisional_reasons=reasons, supporting=supporting, opposing=opposing, unsigned=unsigned, excluded=excluded,
                           unverified_sources=provisional_sources(claims, ids))
 
 
 def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: ContextRules):
+    unresolved = set()
+    requested = (a,m,y)
+    a,m,y = entity_keys(requested, context.species, claims, unresolved)
     if len({a, m, y}) != 3:
         raise ValueError("mediation needs three distinct entities")
     roles = {"A_to_M": [], "M_to_Y": [], "rescue": [], "A_to_Y": []}
@@ -140,21 +172,33 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
     excluded = {cid: reason for cid, reason in getattr(claims, "excluded", {}).items()
                 if reason == "legacy_unclassified"}
     for c in claims:
-        pair = (c.intervened_or_observed, c.readout)
-        if not ({*pair, c.upstream} & {a, m, y}):
+        local = set()
+        subject, readout, upstream = entity_keys((c.intervened_or_observed, c.readout, c.upstream),
+                                                 c.context.species, claims, local)
+        pair = subject, readout
+        if c.context.species.casefold() != context.species.casefold() and not ({*pair, upstream} & {a,m,y}):
+            names = {x.casefold() for x in (c.intervened_or_observed, c.readout, c.upstream) if x}
+            if names.intersection(x.casefold() for x in requested):
+                excluded[c.id] = "context_mismatch:" + ",".join(rules.differences(context, c.context))
             continue
+        if not ({*pair, upstream} & {a, m, y}):
+            continue
+        unresolved.update(local)
         ignored.update(getattr(c, "ignored_events", {}))
         if reason := exclusion(c, claims):
             excluded[c.id] = reason
             continue
-        if c.evidence_type == "rescue_or_epistasis" and c.upstream == a and pair == (m, y):
+        if c.evidence_type == "rescue_or_epistasis" and upstream == a and pair == (m, y):
             role = "rescue"
         elif c.evidence_type in PERTURBATIONS:
             role = {(a, m): "A_to_M", (m, y): "M_to_Y", (a, y): "A_to_Y"}.get(pair)
         else:
             role = None
         if not role:
-            excluded[c.id] = "entity_mismatch" if pair not in ((a,m),(m,y),(a,y)) else "inapplicable_design"
+            if c.context.species.casefold() != context.species.casefold():
+                excluded[c.id] = "context_mismatch:" + ",".join(rules.differences(context, c.context))
+            else:
+                excluded[c.id] = "entity_mismatch" if pair not in ((a,m),(m,y),(a,y)) else "inapplicable_design"
             continue
         delta = rules.differences(context, c.context)
         is_negative = c.null_class == "informative_null" or c.rescue_outcome == "enhanced"
@@ -197,6 +241,6 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
     pending = provisional_sources(claims, included)
     reasons = {c.id: list(c.provisional_reasons) for c in claims
                if c.id in included and getattr(c, "provisional_reasons", ())}
-    return dict(grade=grade, ignored_events=ignored, provisional_reasons=reasons, missing=missing, excluded=excluded, negative_evidence=negatives,
+    return dict(grade=grade, unresolved_entity=sorted(unresolved), ignored_events=ignored, provisional_reasons=reasons, missing=missing, excluded=excluded, negative_evidence=negatives,
                 direction_check=direction_check, provisional=bool(pending or reasons), unverified_sources=pending, claims={role: [c.id for c in rows] for role, rows in roles.items()},
                 conflicting=conflicts, context_differences=differences)

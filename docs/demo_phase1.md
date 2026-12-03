@@ -7,6 +7,11 @@
 ```json
 {
   "grade": "parallel_readouts_only",
+  "unresolved_entity": [
+    "A",
+    "M",
+    "Y"
+  ],
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
@@ -57,6 +62,11 @@
 ```json
 {
   "grade": "partial_mediation_evidence",
+  "unresolved_entity": [
+    "A",
+    "M",
+    "Y"
+  ],
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
@@ -115,6 +125,11 @@
 ```json
 {
   "grade": "context_mismatch",
+  "unresolved_entity": [
+    "A",
+    "M",
+    "Y"
+  ],
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
@@ -182,6 +197,11 @@
 ```json
 {
   "grade": "mediation_supported",
+  "unresolved_entity": [
+    "A",
+    "M",
+    "Y"
+  ],
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
@@ -254,6 +274,11 @@
 ```json
 {
   "grade": "contested",
+  "unresolved_entity": [
+    "M",
+    "Y"
+  ],
+  "primary_extraction_queue": [],
   "supporting": [
     "CLM-MY"
   ],
@@ -298,6 +323,11 @@
 ```json
 {
   "grade": "contested",
+  "unresolved_entity": [
+    "A",
+    "M",
+    "Y"
+  ],
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [

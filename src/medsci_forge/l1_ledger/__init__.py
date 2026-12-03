@@ -45,6 +45,10 @@ class Source(Contract):
     id: SourceID
     kind: Literal["pmid", "doi", "pmcid", "dataset", "file"]
     identifier: Text
+    request_url: str | None = None
+    parameters: dict[str, str] = {}
+    data_version: str | None = None
+    retrieval_outcome: str | None = None
     acquired_at: AwareDatetime
     acquisition_method: Text
     content_hash: Hash
@@ -63,6 +67,7 @@ class Source(Contract):
 
 
 class Context(Contract):
+    ontology_id: Annotated[str, Field(pattern=r"^(?:EFO|MONDO)[:_][0-9]+$")] | None = None
     species: Text
     tissue: Text
     cell_type: Text
@@ -79,7 +84,8 @@ class SupportReview(Contract):
 class Claim(Contract):
     evidence_type: Literal["observational_correlation", "genetic_association", "perturbation_loss",
                            "perturbation_gain", "rescue_or_epistasis", "direct_biochemical",
-                           "review_or_secondary"]
+                           "review_or_secondary", "curated_database"]
+    primary_pmids: tuple[Annotated[str, Field(pattern=r"^[1-9][0-9]*$")], ...] = ()
     intervened_or_observed: Text
     readout: Text
     direction: Literal["increase", "decrease", "no_effect", "undetermined"]
@@ -165,3 +171,19 @@ class SourceStatusEvent(Contract):
         if self.value not in allowed[self.layer] or bool(self.missing_passages) != (self.value == "failed"):
             raise ValueError("invalid source status for layer")
         return self
+
+
+class Entity(Contract):
+    id: Annotated[str, Field(pattern=r"^ENT-[A-Za-z0-9]+$")]
+    species: Text
+    standard_id: Annotated[str, Field(pattern=r"^(?:ENS[A-Z]*G[0-9]+|HGNC:[0-9]+)$")]
+    symbol: Text
+    synonyms: tuple[Text, ...] = ()
+
+
+class ResourceFact(Contract):
+    id: Annotated[str, Field(pattern=r"^FAC-[A-Za-z0-9]+$")]
+    source: SourceID
+    kind: Literal["literature_count", "bibliography", "curated_interaction",
+                  "target", "disease", "target_disease_association", "expression", "orthology"]
+    fields: dict[str, str | int | float | bool | list[str]]

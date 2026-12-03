@@ -8,9 +8,9 @@ from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import Claim, Contract, Source, EvidenceStatusEvent, SourceStatusEvent, Passage, digest
+from . import Claim, Contract, Source, EvidenceStatusEvent, SourceStatusEvent, Passage, digest, Entity, ResourceFact
 
-INTERNAL = re.compile(r"(?<![A-Za-z0-9])(?:SRC|CLM|EDGE|HYP|EVT|SEV)-[A-Za-z0-9]+")
+INTERNAL = re.compile(r"(?<![A-Za-z0-9])(?:SRC|CLM|EDGE|HYP|EVT|SEV|ENT|FAC)-[A-Za-z0-9]+")
 PMID = re.compile(r"(?:PMID\s*[:：#]?\s*|pubmed\.ncbi\.nlm\.nih\.gov/)([0-9]+)", re.I)
 DOI = re.compile(r"10\.[0-9]{4,9}/[A-Za-z0-9!#$%&'*+./:;=?@_~()<>-]+", re.I)
 
@@ -50,6 +50,7 @@ class ClaimView(list):
         super().__init__()
         self.excluded = {}
         self.unverified = {}
+        self.aliases = {}
 
 
 class Ledger:
@@ -123,11 +124,40 @@ class Ledger:
         self._append(event)
         return event
 
-    def _append(self, record: Contract):
+    def ingest(self, result):
+        """Atomically register a replay and all derived facts; safe to retry."""
+        src = result.source
+        if type(src) is not Source:
+            raise ValueError("replay requires a source record")
+        if digest(result.raw) != src.content_hash:
+            raise ValueError("response hash mismatch")
+        if any(p.origin == "extracted" for p in src.passages):
+            from medsci_forge.l0_adapters.literaturev1 import read_jats
+            rebuilt = read_jats(result.raw, [src.identifier])
+            expected = tuple(p.model_copy(update={"source":src.id}) for p in rebuilt.passages)
+            if expected != src.passages:
+                raise ValueError("article passages differ")
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            for record in (src, *result.facts):
+                if record is not src and (type(record) is not ResourceFact or record.source != src.id):
+                    raise ValueError("fact source mismatch")
+                if db.execute("SELECT 1 FROM records WHERE id=?", (record.id,)).fetchone():
+                    if self._show(db, record.id)["hash"] != digest(record.canonical()):
+                        raise ValueError("record id collision")
+                else:
+                    self._insert(record, db)
+
+    def _append(self, record):
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            self._insert(record, db)
+
+    def _insert(self, record: Contract, db):
         from medsci_forge.l2_mechanism import MechanismEdge
         from medsci_forge.l3_hypothesis import HypothesisCard
 
-        if type(record) not in (Source, Claim, MechanismEdge, HypothesisCard, EvidenceStatusEvent, SourceStatusEvent):
+        if type(record) not in (Source, Claim, MechanismEdge, HypothesisCard, EvidenceStatusEvent, SourceStatusEvent, Entity, ResourceFact):
             raise ValueError("unsupported record type")
         record = type(record).model_validate_json(record.canonical())
         source = isinstance(record, Source)
@@ -137,23 +167,21 @@ class Ledger:
             for passage in fields["passages"]:
                 passage.pop("source")
         body = record.canonical()
-        with closing(self.connect()) as db, db:
-            db.execute("BEGIN IMMEDIATE")
-            result = self._check("\x00".join(strings(fields)), db)
-            if not result.ok:
-                raise ValueError(f"unregistered references: {result}")
-            if isinstance(record, EvidenceStatusEvent) and record.supersedes:
-                previous = self._show(db, record.supersedes)["record"]
-                if previous.get("claim") != record.claim or previous.get("layer") != "editorial" or record.layer != "editorial":
-                    raise ValueError("supersedes must reference an editorial event on the same claim")
-            if isinstance(record, Claim):
-                for passage in record.passages:
-                    src = self._show(db, passage.source)["record"]
-                    if passage not in Source.model_validate(src).passages:
-                        raise ValueError("passage not registered on source")
-            db.execute("INSERT INTO records VALUES (?,?,?,?,?)",
-                       (record.id, body, digest(body), record.kind if source else None,
-                        record.identifier if source else None))
+        result = self._check("\x00".join(strings(fields)), db)
+        if not result.ok:
+            raise ValueError(f"unregistered references: {result}")
+        if isinstance(record, EvidenceStatusEvent) and record.supersedes:
+            previous = self._show(db, record.supersedes)["record"]
+            if previous.get("claim") != record.claim or previous.get("layer") != "editorial" or record.layer != "editorial":
+                raise ValueError("supersedes must reference an editorial event on the same claim")
+        if isinstance(record, Claim):
+            for passage in record.passages:
+                src = self._show(db, passage.source)["record"]
+                if passage not in Source.model_validate(src).passages:
+                    raise ValueError("passage not registered on source")
+        db.execute("INSERT INTO records VALUES (?,?,?,?,?)",
+                   (record.id, body, digest(body), record.kind if source else None,
+                    record.identifier if source else None))
 
     def show(self, record_id: str):
         with closing(self.connect()) as db:
@@ -183,6 +211,14 @@ class Ledger:
         view = ClaimView()
         with closing(self.connect()) as db:
             db.execute("BEGIN")
+            for eid, in db.execute("SELECT id FROM records WHERE id GLOB 'ENT-*'"):
+                entity = Entity.model_validate(self._show(db, eid)["record"])
+                for name in (entity.standard_id, entity.symbol, *entity.synonyms):
+                    key = entity.species.casefold(), name.casefold()
+                    if key in view.aliases and view.aliases[key] != entity.standard_id:
+                        view.aliases[key] = None  # ambiguous aliases cannot resolve an identity
+                    else:
+                        view.aliases[key] = entity.standard_id
             history = {}
             source_events = {}
             for eid, in db.execute("SELECT id FROM records WHERE id GLOB 'EVT-*' OR id GLOB 'SEV-*' ORDER BY rowid"):

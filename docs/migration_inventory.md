@@ -91,3 +91,5 @@ power_calc 位于 scripts/power_calc.py，非 src 模块。wetlab_designer.py:5�
 - Kosmos 的 examples/demo-dex-atrophy/topic.json:2、7–8、28 固定肌萎缩、C2C12 和 FoxO 轴。scripts/pubmed-search-v1.7.2.py:5 含对应的示范查询。这些是示例，提取规则时不能带入全领域默认值。SKILL.md:35 的两轮上限属于流程预算。
 
 第 1 阶段另外迁入 scripts/verify_pmid.py 的 ESummary 判定与 scripts/verify_doi.py 的 Crossref 身份校对，合入 l0_adapters/literaturev1.py。供体提交 75b16df。回放分别取自 tests/cassettes 和 tests/test_doi_verification.py。
+
+2a 的离线适配器以 VeriBench 75b16df 的 src/workers/pathway_translation.py 为依据，分别实现 OmniPath 的有符号证据和 Open Targets 的标识及同源字段读取。Europe PMC 全文路径沿用 src/workers/fulltext_reader.py 的入口并复用现有 read_jats。PubMed 检索、HPA 的哈希锁定 TSV 读取和回放传输接口为新实现。

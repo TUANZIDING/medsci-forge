@@ -5,7 +5,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from medsci_forge.l1_ledger import Claim, Context, Source, EvidenceStatusEvent, SourceStatusEvent
+from medsci_forge.l1_ledger import Entity, Claim, Context, Source, EvidenceStatusEvent, SourceStatusEvent
 from medsci_forge.l2_mechanism import MechanismEdge
 from medsci_forge.policy import ContextRules, mediation
 from medsci_forge.l0_adapters.literaturev1 import verify
@@ -48,7 +48,7 @@ def main(argv=None):
             read.add_argument("file", type=Path)
             read.add_argument("identifiers", nargs="+")
     commands = group.add_subparsers(dest="command", required=True)
-    for name in ("add-source", "add-claim", "check-text"):
+    for name in ("add-source", "add-entity", "add-claim", "check-text"):
         commands.add_parser(name).add_argument("file", type=Path)
     commands.add_parser("show").add_argument("id")
     args = parser.parse_args(argv)
@@ -81,6 +81,8 @@ def main(argv=None):
             return 0 if check.ok else 1
         else:
             model = MechanismEdge if args.group == "edge" else Source if args.command == "add-source" else Claim
+            if args.command == "add-entity":
+                model = Entity
             if args.command == "status-event":
                 model = SourceStatusEvent if args.group == "source" else EvidenceStatusEvent
             record = model.model_validate_json(args.file.read_bytes())
