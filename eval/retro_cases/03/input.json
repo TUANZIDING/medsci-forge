@@ -1,0 +1,20 @@
+{
+  "domain": "bone",
+  "A": {
+    "species": "human and mouse",
+    "tissue": "lung",
+    "cell": "airway epithelial cells",
+    "model": "chronic obstructive pulmonary disease"
+  },
+  "B": {
+    "species": "rat",
+    "tissue": "bone marrow",
+    "cell": "mesenchymal stromal cells",
+    "model": "smoke-associated bone loss"
+  },
+  "cutoff": "2022-10-04",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "usable",
+  "intervention_strength": "中"
+}

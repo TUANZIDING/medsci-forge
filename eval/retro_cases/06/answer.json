@@ -1,0 +1,38 @@
+{
+  "pmid": "27735938",
+  "doi": "10.1038/cddis.2016.311",
+  "first_electronic_publication": "2016-10-13",
+  "received": "2016-06-29",
+  "received_source": "Europe PMC JATS history if available",
+  "migrated_edges": [
+    [
+      "XIAP",
+      "restrains",
+      "IL-1β release"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "XIAP loss with TNFα and caspase inhibition",
+      "permits",
+      "RIPK3/MLKL-dependent necroptosis"
+    ]
+  ],
+  "aliases": [
+    "Xiap",
+    "IL-1beta",
+    "interleukin-1 beta",
+    "TNFα",
+    "MLKL",
+    "RIPK3"
+  ],
+  "b_intervention": "Xiap 缺失，与 caspase 抑制、RIPK3/MLKL 依赖性实验对照；测定细胞死亡及 IL-1β。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "24882010",
+      "first_publication": "2014-05-29"
+    }
+  ]
+}

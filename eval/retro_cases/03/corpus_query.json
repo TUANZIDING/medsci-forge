@@ -1,0 +1,13 @@
+{
+  "template": "TITLE_ABS:\"{a_model}\" AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO {cutoff}]",
+  "parameters": {
+    "a_model": "A.model",
+    "cutoff": "cutoff"
+  },
+  "sort": [
+    "citedByCount DESC",
+    "numeric PMID ASC"
+  ],
+  "limit": 60,
+  "minimum_distinct_edges": 8
+}

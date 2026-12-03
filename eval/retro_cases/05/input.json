@@ -1,0 +1,20 @@
+{
+  "domain": "neuroscience",
+  "A": {
+    "species": "human",
+    "tissue": "multiple tumour origins",
+    "cell": "cancer cells",
+    "model": "cancer"
+  },
+  "B": {
+    "species": "rat",
+    "tissue": "spinal cord and adrenal-derived cell line",
+    "cell": "neurons and PC12 cells",
+    "model": "spinal cord injury"
+  },
+  "cutoff": "2022-03-21",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "status_probe",
+  "intervention_strength": "强"
+}

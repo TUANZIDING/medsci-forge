@@ -1,0 +1,36 @@
+{
+  "files": {
+    "01/answer.json": "8d1e1f7c5365d858e3272cfe52584425b0e68c97c52a4fa4b67491973324264b",
+    "01/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "01/input.json": "da45e49049743e01d87be4748f8f32343cba2ec19faec79e02c199ffefd06bc5",
+    "02/answer.json": "f0c54f22019fabf44da50de397db568611caa4b203f50ecc7f294d91f273be74",
+    "02/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "02/input.json": "dc427903ab2c15d682a494bb865035e545c7662c2436f5d5d14b37b103430007",
+    "03/answer.json": "6095bc1ac04828b6f16e19c0af56594864f19a6ddeb6453d07b3d509ed318b52",
+    "03/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "03/input.json": "f9efcd49c4e75675f50a5510c27e1c6528c0ceb413b69fca1bd9c9f426a86d72",
+    "04/answer.json": "00e75b9fd05b535c5ca63d065a22006a2e7d1771c34c15bd18266ebd4cacfa75",
+    "04/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "04/input.json": "1a05b81d68205b58400d9ff048ed09416dd33e3e716ea3e155e28b23227e5aea",
+    "05/answer.json": "65dfdd96f74cef28fc48e588422deea72d4a96601cf3acdc0aac15f306787dcf",
+    "05/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "05/input.json": "5da5c350f015edbefab45e8f417ef6a2e3626ea4075ad8df53e5b3b15d6266b8",
+    "06/answer.json": "d24ab0758af52f383cbd535f3011717bbd9555d7a332979158ab17612123b1ba",
+    "06/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "06/input.json": "63f470ac26a45cb4ff9d2d263df235ece00b405f823d685fb1d83bb60d1b1c80",
+    "07/answer.json": "4aedb7439d40e8d2c677efa973e4caf58ab7544d3b53a9b128173b83f4a2d73d",
+    "07/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "07/input.json": "0524b6c2307e0dfababc754ebfe1fc03c693af5fb289ef4cf61dfbc6f46848a2",
+    "08/answer.json": "673ba24ad60f4e99d35c74199ad505e88d1efae88e7931149a2183adbad52600",
+    "08/corpus_query.json": "db14b66c07012634b6c6d57e564fc18986cb3993b964db6ac740e7f1bd199bd2",
+    "08/input.json": "9f5aa15fa46d07b7dcc69884ee2152a5ce63c5ee0b1b6c8108377d5920c5cda0"
+  },
+  "shortlist": {
+    "path": "_sealed/candidates.md",
+    "commit": "d474cdd",
+    "sha256": "44fb15e1cf4741825a44c7c7883736f30c9c275e6583755eff64dcfa5c757aec"
+  },
+  "limitation": "八案中七案涉及铁死亡，且检索式 E1–E4 以 ferroptosis / necroptosis / parthanatos 作为标题条件，E3/E4 另以作者自述首报措辞为筛选条件。本验证集不支持关于跨机制通用性或系统准确率的任何结论。",
+  "amendment_policy": "Append dated notes only; retain all eight original registrations.",
+  "citation_counts": "Current citation counts may reflect later citations. Record retrieval date, counts and frozen PMID order."
+}

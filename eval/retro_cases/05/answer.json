@@ -1,0 +1,34 @@
+{
+  "pmid": "36942513",
+  "doi": "10.1111/cns.14150",
+  "first_electronic_publication": "2023-03-21",
+  "received": "2022-12-10",
+  "received_source": "Europe PMC JATS history if available",
+  "migrated_edges": [
+    [
+      "DHODH",
+      "suppresses",
+      "ferroptosis"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "P53-ALOX15 signaling",
+      "modulates",
+      "neuronal lipid oxidation"
+    ]
+  ],
+  "aliases": [
+    "teriflunomide",
+    "FSP1"
+  ],
+  "b_intervention": "DHODH 抑制剂 teriflunomide、细胞中过表达 DHODH，并干预 P53；观察脂质过氧化、神经元损伤与运动功能。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "33981038",
+      "first_publication": "2021-05-12"
+    }
+  ]
+}

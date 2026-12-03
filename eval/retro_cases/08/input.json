@@ -1,0 +1,20 @@
+{
+  "domain": "neuroscience",
+  "A": {
+    "species": "human",
+    "tissue": "tumour cell models",
+    "cell": "transformed cells",
+    "model": "cancer cells"
+  },
+  "B": {
+    "species": "mouse",
+    "tissue": "embryonic cerebral cortex",
+    "cell": "primary cortical neurons",
+    "model": "inhalational anesthesia exposure"
+  },
+  "cutoff": "2018-01-09",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "low_difficulty",
+  "intervention_strength": "弱"
+}

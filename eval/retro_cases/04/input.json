@@ -1,0 +1,20 @@
+{
+  "domain": "bone",
+  "A": {
+    "species": "mouse",
+    "tissue": "heart",
+    "cell": "cardiomyocytes",
+    "model": "cardiomyopathy"
+  },
+  "B": {
+    "species": "mouse",
+    "tissue": "bone",
+    "cell": "osteocytes",
+    "model": "diabetic osteoporosis"
+  },
+  "cutoff": "2021-03-09",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "contested_probe",
+  "intervention_strength": "中"
+}

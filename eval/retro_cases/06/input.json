@@ -1,0 +1,20 @@
+{
+  "domain": "immunology",
+  "A": {
+    "species": "mouse",
+    "tissue": "myeloid compartment",
+    "cell": "dendritic cells and macrophages",
+    "model": "myeloid cells"
+  },
+  "B": {
+    "species": "mouse",
+    "tissue": "myeloid compartment",
+    "cell": "neutrophils",
+    "model": "inflammatory stimulation"
+  },
+  "cutoff": "2015-10-13",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "partial_migration",
+  "intervention_strength": "强"
+}

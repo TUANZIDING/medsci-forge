@@ -1,0 +1,39 @@
+{
+  "pmid": "37826866",
+  "doi": "10.1016/j.redox.2023.102922",
+  "first_electronic_publication": "2023-10-04",
+  "received": "2023-09-05",
+  "received_source": "Europe PMC JATS history if available",
+  "migrated_edges": [
+    [
+      "cigarette smoke",
+      "promotes",
+      "NCOA4-mediated ferritinophagy"
+    ],
+    [
+      "NCOA4-mediated ferritinophagy",
+      "promotes",
+      "ferroptosis"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "AMPK",
+      "modulates",
+      "bone marrow cell response"
+    ]
+  ],
+  "aliases": [
+    "NCOA4",
+    "Fer-1"
+  ],
+  "b_intervention": "Fer-1、铁螯合及铁蛋白自噬干预；体外读出包括脂质过氧化和细胞存活，体内观察骨密度损失。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "31316058",
+      "first_publication": "2019-07-17"
+    }
+  ]
+}

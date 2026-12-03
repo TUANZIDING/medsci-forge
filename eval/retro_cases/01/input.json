@@ -1,0 +1,20 @@
+{
+  "domain": "joint",
+  "A": {
+    "species": "human",
+    "tissue": "kidney",
+    "cell": "renal carcinoma cells",
+    "model": "clear cell renal cell carcinoma"
+  },
+  "B": {
+    "species": "mouse",
+    "tissue": "knee cartilage",
+    "cell": "chondrocytes",
+    "model": "osteoarthritis"
+  },
+  "cutoff": "2020-09-25",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "core",
+  "intervention_strength": "强"
+}

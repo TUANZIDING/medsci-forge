@@ -1,0 +1,20 @@
+{
+  "domain": "spine",
+  "A": {
+    "species": "human",
+    "tissue": "breast",
+    "cell": "breast cancer cells",
+    "model": "breast cancer"
+  },
+  "B": {
+    "species": "human and rat",
+    "tissue": "intervertebral disc",
+    "cell": "nucleus pulposus cells",
+    "model": "intervertebral disc degeneration"
+  },
+  "cutoff": "2021-11-30",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "core_chain",
+  "intervention_strength": "中强"
+}

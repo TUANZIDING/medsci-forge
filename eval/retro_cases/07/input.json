@@ -1,0 +1,20 @@
+{
+  "domain": "endocrinology",
+  "A": {
+    "species": "mouse",
+    "tissue": "embryonic connective tissue",
+    "cell": "fibroblasts",
+    "model": "mouse embryonic fibroblasts"
+  },
+  "B": {
+    "species": "human",
+    "tissue": "adrenal cortex",
+    "cell": "adrenocortical cell lines",
+    "model": "adrenocortical carcinoma"
+  },
+  "cutoff": "2019-03-17",
+  "journal_tier_asserted_by": "author",
+  "journal_tier": null,
+  "difficulty": "usable",
+  "intervention_strength": "强"
+}

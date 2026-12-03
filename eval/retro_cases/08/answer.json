@@ -1,0 +1,35 @@
+{
+  "pmid": "30687003",
+  "doi": "10.3389/fnmol.2018.00486",
+  "first_electronic_publication": "2019-01-09",
+  "received": "2018-09-13",
+  "received_source": "Europe PMC JATS history if available",
+  "migrated_edges": [
+    [
+      "ferrostatin-1",
+      "suppresses",
+      "iron-dependent oxidative cell death"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "isoflurane exposure",
+      "reduces",
+      "GPX4"
+    ]
+  ],
+  "aliases": [
+    "Fer-1",
+    "erastin",
+    "ferroptosis"
+  ],
+  "b_intervention": "Fer-1 药理干预，观察线粒体膜电位、ROS 及细胞死亡。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "22632970",
+      "first_publication": "2012-05-01"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "pmid": "32184394",
+  "doi": "10.1038/s41419-020-2385-4",
+  "first_electronic_publication": "2020-03-17",
+  "received": null,
+  "received_source": "Europe PMC JATS history if available",
+  "migrated_edges": [
+    [
+      "GPX4",
+      "limits",
+      "lethal phospholipid peroxidation"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "active steroidogenesis",
+      "increases",
+      "ferroptosis susceptibility"
+    ]
+  ],
+  "aliases": [
+    "RSL3",
+    "ketoconazole",
+    "metyrapone"
+  ],
+  "b_intervention": "RSL3 抑制 GPX4，ketoconazole 阻断类固醇合成后可逆转细胞死亡；metyrapone 未出现同样的回复。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "27842066",
+      "first_publication": "2016-11-14"
+    }
+  ]
+}
