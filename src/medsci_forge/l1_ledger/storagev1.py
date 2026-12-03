@@ -1,0 +1,119 @@
+"""Single-writer transactions with immutable records and validated references."""
+import json
+import re
+import sqlite3
+from contextlib import closing
+from dataclasses import dataclass
+from pathlib import Path
+
+from . import Claim, Contract, Source, digest
+
+INTERNAL = re.compile(r"(?<![A-Za-z0-9])(?:SRC|CLM|EDGE|HYP)-[A-Za-z0-9]+")
+PMID = re.compile(r"(?:PMID\s*[:：#]?\s*|pubmed\.ncbi\.nlm\.nih\.gov/)([0-9]+)", re.I)
+DOI = re.compile(r"10\.[0-9]{4,9}/[A-Za-z0-9!#$%&'*+./:;=?@_~()<>-]+", re.I)
+
+
+@dataclass(frozen=True)
+class ReferenceCheck:
+    missing_ids: list[str]
+    unknown_pmids: list[str]
+    unknown_dois: list[str]
+
+    @property
+    def ok(self) -> bool:
+        return not (self.missing_ids or self.unknown_pmids or self.unknown_dois)
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for child in value.values():
+            yield from strings(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from strings(child)
+
+
+class Ledger:
+    def __init__(self, path: Path):
+        self.path = path
+        with closing(self.connect()) as db:
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS records(
+                    id TEXT PRIMARY KEY, body BLOB NOT NULL, hash TEXT NOT NULL,
+                    kind TEXT, identifier TEXT COLLATE NOCASE);
+                CREATE TRIGGER IF NOT EXISTS immutable_update BEFORE UPDATE ON records
+                    BEGIN SELECT RAISE(ABORT,'append only'); END;
+                CREATE TRIGGER IF NOT EXISTS immutable_delete BEFORE DELETE ON records
+                    BEGIN SELECT RAISE(ABORT,'append only'); END;
+            """)
+
+    def connect(self):
+        return sqlite3.connect(self.path)
+
+    @staticmethod
+    def _check(text, db):
+        def registered(kind, key):
+            return db.execute("SELECT 1 FROM records WHERE kind=? AND identifier=?",
+                              (kind, key)).fetchone() is not None
+
+        missing = {i for i in INTERNAL.findall(text)
+                   if not db.execute("SELECT 1 FROM records WHERE id=?", (i,)).fetchone()}
+        pmids = {m.group() for m in PMID.finditer(text) if not registered("pmid", m[1])}
+        dois = set()
+        for raw in DOI.findall(text):
+            if registered("doi", raw):
+                continue
+            key = raw.rstrip(".,;:")
+            while key.endswith(")") and key.count(")") > key.count("("):
+                key = key[:-1]
+            if not registered("doi", key):
+                dois.add(key)
+        return ReferenceCheck(sorted(missing), sorted(pmids), sorted(dois))
+
+    def check_text(self, text: str) -> ReferenceCheck:
+        with closing(self.connect()) as db:
+            db.execute("BEGIN")
+            return self._check(text, db)
+
+    def append(self, record: Contract):
+        from medsci_forge.l2_mechanism import MechanismEdge
+        from medsci_forge.l3_hypothesis import HypothesisCard
+
+        if type(record) not in (Source, Claim, MechanismEdge, HypothesisCard):
+            raise ValueError("unsupported record type")
+        record = type(record).model_validate_json(record.canonical())
+        source = isinstance(record, Source)
+        fields = record.model_dump(mode="json", exclude={"id"})
+        if source:
+            fields.pop("identifier")
+        body = record.canonical()
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            result = self._check("\x00".join(strings(fields)), db)
+            if not result.ok:
+                raise ValueError(f"unregistered references: {result}")
+            db.execute("INSERT INTO records VALUES (?,?,?,?,?)",
+                       (record.id, body, digest(body), record.kind if source else None,
+                        record.identifier if source else None))
+
+    def show(self, record_id: str):
+        with closing(self.connect()) as db:
+            row = db.execute("SELECT body, hash FROM records WHERE id=?", (record_id,)).fetchone()
+        if row is None:
+            raise ValueError(f"unknown record {record_id}")
+        if digest(row[0]) != row[1]:
+            raise ValueError("record hash mismatch")
+        return {"record": json.loads(row[0]), "hash": row[1]}
+
+    def validate_recommendation(self, recommendation):
+        from medsci_forge.l3_hypothesis import TopicRecommendation
+
+        recommendation = TopicRecommendation.model_validate_json(recommendation.canonical())
+        for candidate in recommendation.candidates:
+            if self.show(candidate.card.id)["record"] != candidate.card.model_dump(mode="json"):
+                raise ValueError("candidate differs from ledger")
+        result = self.check_text("\x00".join(strings(recommendation.model_dump(mode="json"))))
+        if not result.ok:
+            raise ValueError(f"unregistered references: {result}")
