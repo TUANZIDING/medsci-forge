@@ -1,0 +1,9 @@
+{
+  "query": "(TITLE_ABS:\"myeloid cells\" AND (TITLE_ABS:\"dendritic cells\" OR TITLE_ABS:\"macrophages\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2015-10-13]",
+  "baseline": "corpus_query.json template only",
+  "sorts": [
+    "pre-cutoff citing publications DESC, numeric PMID ASC",
+    "firstPublicationDate DESC, numeric PMID ASC"
+  ],
+  "limit": 60
+}

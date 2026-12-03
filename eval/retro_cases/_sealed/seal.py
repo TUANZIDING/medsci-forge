@@ -31,6 +31,11 @@ def save(path, value):
 def context(values):
     return dict(zip(("species","tissue","cell","model"),values,strict=True))
 
+def year_before(day):
+    from calendar import monthrange
+    year = day.year - 1
+    return day.replace(year=year, day=min(day.day, monthrange(year, day.month)[1]))
+
 def main():
     shortlist=ROOT/"_sealed/candidates.md"
     blocks=re.split(r"(?m)^## \d{2}　",shortlist.read_text())[1:]
@@ -52,7 +57,7 @@ def main():
         received=None
         for d in articles[pmc].findall(".//date[@date-type='received']"):
             received=date(*(int(d.findtext(k)) for k in ("year","month","day")))
-        cutoff=published.replace(year=published.year-1)
+        cutoff=year_before(published)
         if received: cutoff=min(cutoff,received-timedelta(days=1))
         if prior is None:
             r=json.loads((CACHE/"prior07v1.json").read_text())["resultList"]["result"][0]

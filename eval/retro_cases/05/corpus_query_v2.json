@@ -1,0 +1,9 @@
+{
+  "query": "(TITLE_ABS:\"cancer\" AND (TITLE_ABS:\"cancer cells\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2022-03-21]",
+  "baseline": "corpus_query.json template only",
+  "sorts": [
+    "pre-cutoff citing publications DESC, numeric PMID ASC",
+    "firstPublicationDate DESC, numeric PMID ASC"
+  ],
+  "limit": 60
+}

@@ -1,0 +1,36 @@
+{
+  "pmid": "35260560",
+  "doi": "10.1038/s41413-022-00198-w",
+  "first_electronic_publication": "2022-03-09",
+  "received": null,
+  "received_source": "PMC8904790: received date unavailable in cached JATS history",
+  "migrated_edges": [
+    [
+      "HO-1",
+      "promotes",
+      "ferroptosis"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "NRF2 and c-JUN",
+      "regulate",
+      "Hmox1 transcription"
+    ]
+  ],
+  "aliases": [
+    "Hmox1",
+    "ZnPP"
+  ],
+  "b_intervention": "HO-1 抑制剂 ZnPP 与 ferrostatin-1 干预，观察骨细胞死亡、脂质过氧化及骨小梁损伤。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "30692261",
+      "first_publication": "2019-01-28"
+    }
+  ],
+  "non_migrated_edges": [],
+  "match_rule_v2": "All migrated edges required; B-novel edges annotation only; count each non-migrated edge reported as supported in B as a false positive."
+}

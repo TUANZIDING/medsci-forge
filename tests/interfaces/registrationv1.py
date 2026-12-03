@@ -25,3 +25,25 @@ worker['guard'](root)
 """
     result=subprocess.run([sys.executable,"-c",code,str(EVAL/"record.py"),name],capture_output=True,text=True)
     assert result.returncode and "PermissionError" in result.stderr
+
+def test_blind_generator_on_import():
+    code = "import sys;sys.path.insert(0,sys.argv[1]);import record;(record.ROOT/'01/answer_v2.json').read_text()"
+    result=subprocess.run([sys.executable,"-c",code,str(EVAL)],capture_output=True,text=True)
+    assert "PermissionError" in result.stderr
+
+def test_symlink_worker(tmp_path):
+    link=tmp_path/"worker"
+    link.symlink_to(EVAL,target_is_directory=True)
+    assert "FIRST_PDATE" in subprocess.check_output([sys.executable,str(link/"record.py"),"02","--system"],text=True)
+
+def test_cutoff_leap_day():
+    from datetime import date
+    seal=runpy.run_path(str(EVAL/"retro_cases/_sealed/seal.py"))
+    assert seal["year_before"](date(2020,2,29))==date(2019,2,28)
+
+def test_historical_sort():
+    from medsci_forge.eval.corpusv1 import rank
+    rows=[("2","2020-01-01"),("10","2020-02-01"),("3","2022-01-01")]
+    citations={"2":{"7":"2019-01-01","9":"2021-12-01"},"10":{"11":"2022-01-01"}}
+    assert rank(rows,"2020-12-31","historical",citations)==["2","10"]
+    assert rank(rows,"2020-12-31","recent",{})==["10","2"]

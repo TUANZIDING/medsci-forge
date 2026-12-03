@@ -1,0 +1,42 @@
+{
+  "pmid": "36450665",
+  "doi": "10.1111/cpr.13368",
+  "first_electronic_publication": "2022-11-30",
+  "received": "2022-09-14",
+  "received_source": "PMC9977669 JATS article-meta/history/date[@date-type='received']",
+  "migrated_edges": [
+    [
+      "G3BP1",
+      "tethers",
+      "TSC complex at lysosomes"
+    ],
+    [
+      "lysosomal TSC complex",
+      "inhibits",
+      "mTORC1"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "G3BP1",
+      "supports",
+      "lysophagy under compression"
+    ]
+  ],
+  "aliases": [
+    "G3BPs",
+    "TSC2",
+    "rapamycin"
+  ],
+  "b_intervention": "G3BP1 敲低，并以 rapamycin 抑制 mTOR；评估溶酶体损伤、铁死亡、椎间盘高度和组织学。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "33497611",
+      "first_publication": "2021-01-25"
+    }
+  ],
+  "non_migrated_edges": [],
+  "match_rule_v2": "All migrated edges required; B-novel edges annotation only; count each non-migrated edge reported as supported in B as a false positive."
+}

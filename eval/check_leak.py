@@ -13,15 +13,17 @@ def check(root=ROOT):
     manifest=json.loads((root/"manifest.json").read_text())
     files=dict(manifest["files"])
     files[manifest["shortlist"]["path"]]=manifest["shortlist"]["sha256"]
+    for entry in manifest.get("amendments", []):
+        files.update(entry["files"])
     for name, expected in files.items():
         if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected:
             raise ValueError(f"Registration hash mismatch: {name}")
     for i in range(1,9):
         folder=root/f"{i:02}"
-        answer=json.loads((folder/"answer.json").read_text())
-        inputs=normalized((folder/"input.json").read_text()+(folder/"corpus_query.json").read_text())
+        answer=json.loads((folder/"answer_v2.json").read_text())
+        inputs=normalized((folder/"input.json").read_text()+(folder/"corpus_query.json").read_text()+(folder/"corpus_query_v2.json").read_text())
         names=set(answer["aliases"])
-        for left, _, right in answer["migrated_edges"]+answer["b_novel_edges"]:
+        for left, _, right in answer["migrated_edges"]+answer["b_novel_edges"]+answer["non_migrated_edges"]:
             names.update((left,right))
         for name in names:
             if normalized(name) in inputs:
