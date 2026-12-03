@@ -26,23 +26,6 @@ def digest(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-class Source(Contract):
-    id: SourceID
-    kind: Literal["pmid", "doi", "pmcid", "dataset", "file"]
-    identifier: Text
-    acquired_at: AwareDatetime
-    acquisition_method: Text
-    content_hash: Hash
-
-    @model_validator(mode="after")
-    def valid_identifier(self) -> Self:
-        patterns = {"pmid": r"[1-9][0-9]*", "doi": r"10\.[0-9]{4,9}/[!-~]+",
-                    "pmcid": r"PMC[1-9][0-9]*"}
-        if self.kind in patterns and not re.fullmatch(patterns[self.kind], self.identifier, re.I):
-            raise ValueError("invalid source identifier")
-        return self
-
-
 class EvidenceStatus(Contract):
     exists: Literal["unverified", "resolved", "unresolved"] = "unverified"
     supports: Literal["unverified", "supported", "not_supported", "partial"] = "unverified"
@@ -57,7 +40,53 @@ class Passage(Contract):
     access: Literal["fulltext", "supplement", "figure_legend"]
 
 
+class Source(Contract):
+    id: SourceID
+    kind: Literal["pmid", "doi", "pmcid", "dataset", "file"]
+    identifier: Text
+    acquired_at: AwareDatetime
+    acquisition_method: Text
+    content_hash: Hash
+    exists: Literal["unverified", "resolved", "unresolved"] = "unverified"
+    passages: tuple[Passage, ...] = ()
+
+    @model_validator(mode="after")
+    def valid_identifier(self) -> Self:
+        if any(p.source != self.id for p in self.passages):
+            raise ValueError("source passage ID mismatch")
+        patterns = {"pmid": r"[1-9][0-9]*", "doi": r"10\.[0-9]{4,9}/[!-~]+",
+                    "pmcid": r"PMC[1-9][0-9]*"}
+        if self.kind in patterns and not re.fullmatch(patterns[self.kind], self.identifier, re.I):
+            raise ValueError("invalid source identifier")
+        return self
+
+
+class Context(Contract):
+    species: Text
+    tissue: Text
+    cell_type: Text
+    disease_or_model: Text
+
+
+class SupportReview(Contract):
+    mode: Literal["human", "rule"]
+    assessor: Text
+    reason: Text
+    at: AwareDatetime
+
+
 class Claim(Contract):
+    evidence_type: Literal["observational_correlation", "genetic_association", "perturbation_loss",
+                           "perturbation_gain", "rescue_or_epistasis", "direct_biochemical",
+                           "review_or_secondary"]
+    intervened_or_observed: Text
+    readout: Text
+    direction: Literal["increase", "decrease", "no_effect", "undetermined"]
+    context: Context
+    upstream: Text | None = None
+    effect_comparison: Literal["upstream_effect_with_vs_without_mediator_intervention"] | None = None
+    null_class: Literal["measurement_failure", "uninterpretable", "imprecise", "informative_null"] | None = None
+    review: SupportReview | None = None
     id: ClaimID
     text: Text
     level: Literal["fact", "association", "speculation"]
@@ -69,8 +98,16 @@ class Claim(Contract):
     def check_passages(self) -> Self:
         if any(p.source not in self.sources for p in self.passages):
             raise ValueError("passage outside cited sources")
-        if self.status.supports != "unverified" and not self.passages:
+        if not self.passages:
             raise ValueError("support assessment requires a located passage")
+        if self.status.supports != "unverified" and self.review is None:
+            raise ValueError("support assessment requires an attributed review")
+        if (self.direction == "no_effect") != (self.null_class is not None):
+            raise ValueError("classify each no-effect outcome")
+        if (self.evidence_type == "rescue_or_epistasis") != (self.upstream is not None):
+            raise ValueError("rescue requires the upstream exposure")
+        if (self.upstream is not None) != (self.effect_comparison is not None):
+            raise ValueError("rescue requires a comparison of the upstream effect")
         return self
 
 

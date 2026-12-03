@@ -22,3 +22,5 @@ where = ["src"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 python_files = ["*v1.py"]
+markers = ["live_network: explicit external provider smoke test"]
+addopts = "-m 'not live_network'"

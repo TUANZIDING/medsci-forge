@@ -88,6 +88,8 @@ class Ledger:
         fields = record.model_dump(mode="json", exclude={"id"})
         if source:
             fields.pop("identifier")
+            for passage in fields["passages"]:
+                passage.pop("source")
         body = record.canonical()
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -117,3 +119,14 @@ class Ledger:
         result = self.check_text("\x00".join(strings(recommendation.model_dump(mode="json"))))
         if not result.ok:
             raise ValueError(f"unregistered references: {result}")
+
+    def claims(self, ids=None):
+        if ids is None:
+            with closing(self.connect()) as db:
+                ids = [row[0] for row in db.execute("SELECT id FROM records WHERE id GLOB 'CLM-*' ORDER BY id")]
+        claims = []
+        for identifier in dict.fromkeys(ids):
+            record = self.show(identifier)["record"]
+            if "evidence_type" in record:
+                claims.append(Claim.model_validate(record))
+        return claims

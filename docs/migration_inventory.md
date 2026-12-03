@@ -33,9 +33,9 @@ VeriBench 快照 75b16df。下表逐文件静态读取源码、顶层定义和�
 | src/workers/contracts/v1.py | l1_ledger | 改造后迁 | Validated statistical inputs, tested universes and diagnostic receipts.；替换旧文件引用和回执格式 | numpy, pandas | properties/统计契约v1.py, test_dual_discovery.py, test_proposal_auditor.py |
 | src/workers/data_worker.py | l0_adapters | 改造后迁 | snapshot_renderer, screening_notes, DataWorker, matrix_run, geo_sample_metadata, geo_family_metadata；统一返回来源或输入契约 | GEOparse, numpy, pandas | test_data_worker.py, test_pathway_activity.py, test_proposal_auditor.py, 结构化验收v11.py |
 | src/workers/editorial_guard.py | l1_ledger | 改造后迁 | Classify notices *about* this work, preserving relation direction.；替换旧文件引用和回执格式 | 无静态第三方导入 | test_lit_cache_editorial_xlsx.py |
-| src/workers/fulltext_reader.py | l0_adapters | 改造后迁 | Locate a paper by identifier and save attributable Methods/Results excerpts.；统一返回来源或输入契约 | httpx, lxml, pypdf；Europe PMC、OpenAlex、NCBI BioC 与 PMC ID Converter | test_fulltext_reader.py |
+| src/workers/fulltext_reader.py | l0_adapters | 第 1 阶段已迁 JATS 身份校对与段落定位 | Locate a paper by identifier and save attributable Methods/Results excerpts.；统一返回来源或输入契约 | httpx, lxml, pypdf；Europe PMC、OpenAlex、NCBI BioC 与 PMC ID Converter | test_fulltext_reader.py |
 | src/workers/gene_hpa_checker.py | l0_adapters | 改造后迁 | Resolve gene identity before looking up human tissue-level measurements.；统一返回来源或输入契约 | httpx；Human Protein Atlas、MyGene | test_gene_hpa_checker.py |
-| src/workers/lit_cache.py | l0_adapters | 改造后迁 | Short-lived cache of successful public provider responses.；统一返回来源或输入契约 | 无静态第三方导入 | test_lit_cache_editorial_xlsx.py |
+| src/workers/lit_cache.py | l0_adapters | 第 1 阶段已迁成功响应 TTL 缓存 | Short-lived cache of successful public provider responses.；统一返回来源或输入契约 | 无静态第三方导入 | test_lit_cache_editorial_xlsx.py |
 | src/workers/lit_exporter.py | l5_proposal | 改造后迁 | export_verified；导出前按账本校验引用 | openpyxl | test_lit_cache_editorial_xlsx.py |
 | src/workers/lit_worker.py | l0_adapters | 改造后迁 | text_of, articles, LitWorker, topic_concepts, word_set, literature_score, requests_for, PubMedSession, article_cache, expand_literature_pool, evidence；统一返回来源或输入契约 | dotenv, httpx, paperqa；NCBI E-utilities | test_doi_verification.py, test_lit_cache_editorial_xlsx.py, test_lit_expansion.py, test_lit_sources.py, test_lit_worker.py |
 | src/workers/localrecords.py | l1_ledger | 改造后迁 | Match user-supplied literature and grant exports locally; no network lookups.；替换旧文件引用和回执格式 | 无静态第三方导入 | test_novelty_checker.py |
@@ -89,3 +89,5 @@ power_calc 位于 scripts/power_calc.py，非 src 模块。wetlab_designer.py:5�
 
 - VeriBench 的 src/workers/causal_omics.py:18 固定 TP53 足迹，src/workers/pathway_activity.py:33 固定基因及系数，src/visualization/visual_critic.py:49 内置 C2C12、OVX 等模型词。应拆为有来源的配置。
 - Kosmos 的 examples/demo-dex-atrophy/topic.json:2、7–8、28 固定肌萎缩、C2C12 和 FoxO 轴。scripts/pubmed-search-v1.7.2.py:5 含对应的示范查询。这些是示例，提取规则时不能带入全领域默认值。SKILL.md:35 的两轮上限属于流程预算。
+
+第 1 阶段另外迁入 scripts/verify_pmid.py 的 ESummary 判定与 scripts/verify_doi.py 的 Crossref 身份校对，合入 l0_adapters/literaturev1.py。供体提交 75b16df。回放分别取自 tests/cassettes 和 tests/test_doi_verification.py。
