@@ -49,7 +49,7 @@ def test_declared_passages(ledger,tmp_path,matches):
     ledger.append(claim())
     report = edge(*ledger.claims())
     assert report["provisional"]
-    assert report["provisional_reasons"]["CLM-AM"] == ["declared_passage"]
+    assert report["provisional_reasons"]["CLM-AM"] == ["declared_passage", "SRC-fixture fixture para 1"]
     f = tmp_path/"paper.txt"
     args = ["--db",str(ledger.path),"source","verify-passages","SRC-fixture",str(f)]
     f.write_bytes(b"wrong")
@@ -102,3 +102,19 @@ def test_reversal_checks_active_target_and_reason(ledger):
     for wrong in ("EVT-other","EVT-status"):
         with pytest.raises(ValueError,match="same claim"):
             editorial(ledger,"invalid","checked_clear",supersedes=wrong)
+
+
+def test_all_cited_passages_need_verification(ledger):
+    body = b"fictional fixture observation"
+    passages = []
+    for sid in ("SRC-u", "SRC-v"):
+        passage = CLAIM["passages"][0] | {"source": sid}
+        ledger.append(source(id=sid, exists="resolved", passages=[passage], content_hash=digest(body)))
+        passages.append(passage)
+    ledger.append(claim(sources=["SRC-u", "SRC-v"], passages=passages))
+    ledger.verify_passages("SRC-u", body)
+    report = edge(*ledger.claims())
+    assert report["provisional"]
+    assert report["provisional_reasons"]["CLM-AM"] == ["declared_passage", "SRC-v fixture para 1"]
+    ledger.verify_passages("SRC-v", body)
+    assert not edge(*ledger.claims())["provisional"]

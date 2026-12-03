@@ -10,10 +10,12 @@
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 2"
     ],
     "CLM-AY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 3"
     ]
   },
   "missing": [
@@ -58,13 +60,16 @@
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 2"
     ],
     "CLM-AY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 3"
     ],
     "CLM-MY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-c9beaff18053 行 2"
     ]
   },
   "missing": [
@@ -113,13 +118,16 @@
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 2"
     ],
     "CLM-AY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 3"
     ],
     "CLM-MY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-c9beaff18053 行 2"
     ]
   },
   "missing": [
@@ -177,16 +185,20 @@
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 2"
     ],
     "CLM-AY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 3"
     ],
     "CLM-MY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-c9beaff18053 行 2"
     ],
     "CLM-rescue": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-17a329631f0a 行 2"
     ]
   },
   "missing": [],
@@ -252,10 +264,12 @@
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-MY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-c9beaff18053 行 2"
     ],
     "CLM-opposite": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-afdba94badcc 行 3"
     ]
   },
   "provisional": true,
@@ -287,19 +301,24 @@
   "ignored_events": {},
   "provisional_reasons": {
     "CLM-AM": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 2"
     ],
     "CLM-AY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-d1cfe280e280 行 3"
     ],
     "CLM-MY": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-c9beaff18053 行 2"
     ],
     "CLM-opposite": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-afdba94badcc 行 3"
     ],
     "CLM-rescue": [
-      "declared_passage"
+      "declared_passage",
+      "SRC-17a329631f0a 行 2"
     ]
   },
   "missing": [],

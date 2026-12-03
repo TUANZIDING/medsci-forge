@@ -203,12 +203,13 @@ class Ledger:
                     view.excluded[cid] = "legacy_unclassified"
                     continue
                 ignored = {}
+                initially_retracted = row["status"].get("editorial") == "retracted"
                 withdrawal = None
                 for event in sorted(history.get(cid, []), key=lambda e: e.at):
                     layer = event.layer
                     if layer == "editorial":
                         if row["status"].get(layer) == "retracted" and event.value != "retracted":
-                            if not (event.review.mode == "human" and event.review.reason and withdrawal
+                            if not (event.review.mode == "human" and event.review.reason and withdrawal and not initially_retracted
                                     and event.supersedes == withdrawal):
                                 ignored[event.id] = "retraction_reversal_unreviewed"
                                 continue
@@ -221,14 +222,14 @@ class Ledger:
                 existence = {sid: event.value if (event := source_events.get((sid, "exists"))) else src.exists
                              for sid, src in sources.items()}
                 view.unverified[cid] = [sid for sid, state in existence.items() if state == "unverified"]
-                verified = False
+                pending = []
                 missing = False
                 for passage in claim.passages:
                     check = source_events.get((passage.source, "passages_verified"))
                     if check and passage in check.missing_passages:
                         missing = True
-                    elif check or passage.origin == "extracted":
-                        verified = True
+                    elif passage.origin == "declared" and (not check or check.value != "verified"):
+                        pending.append(f"{passage.source} {passage.locator}")
                 if "unresolved" in existence.values():
                     view.excluded[cid] = "source_unresolved"
                 elif any(p not in sources[p.source].passages for p in claim.passages):
@@ -236,7 +237,7 @@ class Ledger:
                 elif missing:
                     view.excluded[cid] = "passage_unverifiable"
                 view.append(ProjectedClaim.model_validate(
-                    row | dict(ignored_events=ignored, provisional_reasons=[] if verified else ["declared_passage"],
+                    row | dict(ignored_events=ignored, provisional_reasons=["declared_passage", *pending] if pending else [],
                                exclusion_reason=view.excluded.get(cid), unverified_sources=view.unverified[cid]),
                     context={"legacy": True}))
         return view
