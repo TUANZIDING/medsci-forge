@@ -28,17 +28,13 @@ guard(ROOT)
 
 from medsci_forge.eval.corpusv1 import query
 
-def request(case, system=False):
-    folder = ROOT / case
-    data = json.loads((folder / "input.json").read_text())
-    if system:
-        return query(data["A"], data["cutoff"])
-    spec = json.loads((folder / "corpus_query.json").read_text())
-    return spec["template"].format(a_model=data["A"]["model"], cutoff=data["cutoff"])
+def request(case):
+    data = json.loads((ROOT / case / "input.json").read_text())
+    return query(data["A"], data["cutoff"])
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("case", choices=[f"{i:02}" for i in range(1,9)])
     parser.add_argument("--system", action="store_true")
     args = parser.parse_args()
-    print(request(args.case, args.system))
+    print(request(args.case))

@@ -22,6 +22,9 @@ def rank(rows, cutoff, mode, citations, limit=60):
     if mode == "recent":
         scores = {pmid: day.toordinal() for pmid, day in eligible.items()}
     elif mode == "historical":
+        missing = eligible.keys() - citations.keys()
+        if missing:
+            raise ValueError("Missing citation records for PMID: " + ", ".join(sorted(missing)))
         scores = {pmid: sum(date.fromisoformat(day) <= end for day in citations[pmid].values())
                   for pmid in eligible}
     else:

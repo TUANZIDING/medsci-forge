@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import unicodedata
+from medsci_forge.eval.corpusv1 import query
 
 ROOT = Path(__file__).resolve().parent / "retro_cases"
 
@@ -20,6 +21,11 @@ def check(root=ROOT):
             raise ValueError(f"Registration hash mismatch: {name}")
     for i in range(1,9):
         folder=root/f"{i:02}"
+        data = json.loads((folder/"input.json").read_text())
+        derived = query(data["A"], data["cutoff"])
+        probe = json.loads((folder/"probe.json").read_text())
+        if hashlib.sha256(derived.encode()).hexdigest() != probe["query_sha256"]:
+            raise ValueError(f"Case {i:02}: query hash mismatch")
         answer=json.loads((folder/"answer_v2.json").read_text())
         inputs=normalized((folder/"input.json").read_text()+(folder/"corpus_query.json").read_text()+(folder/"corpus_query_v2.json").read_text())
         names=set(answer["aliases"])
