@@ -21,9 +21,12 @@ class Result:
     facts: tuple[ResourceFact, ...]
     outcome: str
     raw: bytes
+    adapter: str
+    query: dict
+    http_status: int
 
 
-def replay(provider, url, params, transport, parse, cache=None):
+def replay(provider, url, params, transport, parse, query, cache=None):
     key = (url, json.dumps(params, sort_keys=True))
     response = None
     sid = "SRC-" + uuid4().hex
@@ -35,7 +38,7 @@ def replay(provider, url, params, transport, parse, cache=None):
         if response.status != 200:
             outcome, rows = f"http_{response.status}", []
         else:
-            rows = list(parse(response.body))
+            rows = list(parse(query, response.body))
             facts = tuple(ResourceFact(id="FAC-" + uuid4().hex, source=sid, kind=kind, fields=fields)
                           for kind, fields in rows)
             empty_count = rows and rows[0][0] == "literature_count" and rows[0][1]["count"] == 0
@@ -52,7 +55,7 @@ def replay(provider, url, params, transport, parse, cache=None):
                     exists="resolved" if outcome == "ok" else "unverified")
     if cache is not None and outcome == "ok":
         cache[key] = response
-    return Result(source, facts, outcome, response.body)
+    return Result(source, facts, outcome, response.body, parse.__module__.split(".")[-1], dict(query), response.status)
 
 
 def literature(query, transport, cache, provider, url, make_params, parse):
@@ -67,14 +70,39 @@ def literature(query, transport, cache, provider, url, make_params, parse):
             start = cutoff.replace(year=cutoff.year-years, day=28)
         for category in ("original", "review"):
             params = make_params(query["term"], start.isoformat() if years else None, end, category)
-            def records(body):
-                count, bibliography = parse(body)
-                if count < 0:
-                    raise ValueError("invalid count")
-                if not count and bibliography:
-                    raise ValueError("inconsistent zero count")
-                yield "literature_count", dict(provider=provider, window=window,
-                                               category=category, count=count, end=end)
-                yield from (("bibliography", row) for row in bibliography)
-            results.append(replay(provider, url, params, transport, records, cache))
+            selection = dict(query, category=category, window=window)
+            results.append(replay(provider, url, params, transport, parse, selection, cache))
     return results
+
+
+def counts(query, provider, count, bibliography):
+    if count < 0 or (not count and bibliography):
+        raise ValueError("inconsistent literature count")
+    return [("literature_count", dict(provider=provider, window=query["window"],
+                                      category=query["category"], count=count, end=query["end"])),
+            *(("bibliography", entry) for entry in bibliography)]
+
+
+def derived_rows(result):
+    from . import pubmedv1, europepmcv1, omnipathv1, targetsv1, atlasv1
+    parsers = {"pubmedv1": ("PubMed", pubmedv1.parse), "europepmcv1": ("Europe PMC", europepmcv1.parse),
+               "omnipathv1": ("OmniPath", omnipathv1.parse), "targetsv1": ("Open Targets", targetsv1.parse),
+               "atlasv1": ("Human Protein Atlas", atlasv1.parse)}
+    if result.adapter not in parsers:
+        raise ValueError("unknown adapter")
+    provider, parse = parsers[result.adapter]
+    expected_identifier = provider
+    if result.adapter == "europepmcv1" and "fulltext" in result.query and result.outcome == "ok":
+        _, expected_identifier = europepmcv1.normalized_id(result.query["fulltext"])
+    if result.source.identifier != expected_identifier or result.outcome != result.source.retrieval_outcome:
+        raise ValueError("response metadata mismatch")
+    if result.http_status != 200:
+        if result.outcome in {"ok", "zero", "malformed"}:
+            raise ValueError("response status mismatch")
+        return []
+    try:
+        return parse(result.query, result.raw)
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError, ParseError) as exc:
+        if result.outcome == "malformed":
+            return []
+        raise ValueError("facts not derivable from response") from exc

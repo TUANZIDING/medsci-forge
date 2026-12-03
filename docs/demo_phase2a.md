@@ -13,5 +13,6 @@
 | Human Protein Atlas | 1 | 1 | expression |
 
 仅数据库整理证据时，边等级为 `asserted_only`，待抽取队列有 1 个 PMID。
+OmniPath 生成的 curated Claim 引用 declared 片段，默认为 provisional；对原始响应执行 verify-passages 并通过后，才会去掉该片段的暂定标记。
 
 同物种符号匹配后的等级为 `perturbation_supported`。异物种记录的排除原因为 `context_mismatch:species`。

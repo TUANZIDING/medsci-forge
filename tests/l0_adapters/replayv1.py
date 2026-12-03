@@ -76,7 +76,7 @@ def test_database_grade(ledger):
     edge = MechanismEdge(**(EDGE | dict(subject="A",object="M",claims=[obs.id])))
     report = edge.assess(ledger).report()
     assert report["grade"] == "asserted_only"
-    assert report["primary_extraction_queue"] == [PMID]
+    assert report["primary_extraction_queue"] == {"supporting": [PMID], "opposing": []}
 
 
 def test_epmc_fulltext(ledger):
@@ -128,3 +128,39 @@ def test_pubmed_bibliography(ledger):
     result, = pubmedv1.fetch({"ids":[PMID]},lambda *_:Response(200,json.dumps(SUCCESS).encode(),STAMP))
     ledger.ingest(result)
     assert result.facts[0].fields["title"] == SUCCESS["result"][PMID]["title"]
+
+
+def test_secondary_direction():
+    from tests.policy.reviewv1 import claim, edge
+    negative = INTERACTION | {"evidences": {"positive": [], "negative": INTERACTION["evidences"]["positive"]}}
+    adapter, query, _, empty = CASES[2]
+    result, = fixture((adapter, query, [negative], empty))
+    curated = adapter.curated_claim(result, result.facts[0], CONTEXT)
+    report = edge(curated)
+    assert report["grade"] == "contradicted"
+    assert report["opposing"] == [curated.id]
+    assert report["primary_extraction_queue"] == {"supporting": [], "opposing": [PMID]}
+    assert edge(curated, claim())["grade"] == "contested"
+    positive, = fixture(CASES[2])
+    assert edge(adapter.curated_claim(positive, positive.facts[0], CONTEXT), claim())["grade"] == "perturbation_supported"
+    for kind in ("review_or_secondary", "curated_database"):
+        unsigned = claim(kind=kind, direction="undetermined")
+        assert edge(unsigned)["unsigned_secondary"] == [unsigned.id]
+        assert edge(claim(kind=kind, direction="decrease"))["grade"] == "contradicted"
+
+
+@pytest.mark.parametrize("change", ["fabricated", "missing", "unknown_adapter"])
+def test_ingest_rederives_facts(ledger, change):
+    from dataclasses import replace
+    result, = fixture(CASES[2])
+    fact, = result.facts
+    if change == "fabricated":
+        result = replace(result, facts=(fact.model_copy(update={"fields": fact.fields | {"object": "Q"}}),))
+    elif change == "missing":
+        result = replace(result, facts=())
+    else:
+        result = replace(result, adapter="outside")
+    with pytest.raises(ValueError, match="unknown adapter" if change == "unknown_adapter" else "facts not derivable from response"):
+        ledger.ingest(result)
+    with ledger.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 0

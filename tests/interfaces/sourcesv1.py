@@ -27,7 +27,8 @@ def demonstration(directory):
             ledger.append(observation)
             assessment = MechanismEdge(**(EDGE | dict(subject="A",object="M",claims=[observation.id]))).assess(ledger)
     report, _ = matching_example(ledger)
-    lines += ["", f"仅数据库整理证据时，边等级为 `{assessment.grade}`，待抽取队列有 {len(assessment.report()['primary_extraction_queue'])} 个 PMID。",
+    lines += ["", f"仅数据库整理证据时，边等级为 `{assessment.grade}`，待抽取队列有 {len(assessment.report()['primary_extraction_queue']['supporting'])} 个 PMID。",
+              "OmniPath 生成的 curated Claim 引用 declared 片段，默认为 provisional；对原始响应执行 verify-passages 并通过后，才会去掉该片段的暂定标记。",
               "", f"同物种符号匹配后的等级为 `{report['grade']}`。异物种记录的排除原因为 `{report['excluded']['CLM-foreign']}`。"]
     return "\n".join(lines) + "\n"
 

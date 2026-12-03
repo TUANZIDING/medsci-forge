@@ -35,11 +35,18 @@ def entity_keys(names, species, claims, unresolved):
         if name is None:
             values.append(None)
             continue
-        standard = aliases.get((species.casefold(), name.casefold()))
+        key = (species.casefold(), name.casefold())
+        standard = aliases.get(key)
         if standard is None:
-            unresolved.add(name)
+            unresolved.add(name + " (ambiguous)" if key in aliases else name)
         values.append(standard or name)
     return tuple(values)
+
+
+def ambiguous(names, species, claims):
+    aliases = getattr(claims, "aliases", {})
+    return any(aliases.get((species.casefold(), name.casefold()), False) is None
+               for name in names if name)
 
 
 def exclusion(c, claims):
@@ -101,8 +108,14 @@ class EdgeAssessment(Contract):
         return "asserted_only" if kinds else "insufficient_evidence"
 
     def report(self):
+        queue = {side: sorted({pmid for claim in group if claim.evidence_type == "curated_database"
+                               for pmid in claim.primary_pmids})
+                 for side, group in (("supporting", self.supporting), ("opposing", self.opposing))}
         return dict(grade=self.grade, unresolved_entity=list(self.unresolved_entity),
-                    primary_extraction_queue=sorted({pmid for c in self.supporting if c.evidence_type == "curated_database" for pmid in c.primary_pmids}), supporting=[c.id for c in self.supporting],
+                    primary_extraction_queue=queue,
+                    unsigned_secondary=[c.id for c in self.supporting
+                                        if c.evidence_type in ("review_or_secondary", "curated_database") and not sign(c)],
+                    supporting=[c.id for c in self.supporting],
                     opposing=[c.id for c in self.opposing],
                     excluded=self.excluded, ignored_events=self.ignored_events,
                     provisional_reasons={k: list(v) for k,v in self.provisional_reasons.items()},
@@ -123,6 +136,9 @@ def assess_edge(edge, claims, rules):
             pair = entity_keys((c.intervened_or_observed, c.readout), c.context.species, claims, unresolved)
             if c.context.species.casefold() != edge.context.species.casefold():
                 reason = "context_mismatch:" + ",".join(rules.differences(c.context, edge.context))
+            elif (ambiguous((edge.subject, edge.object), edge.context.species, claims)
+                  or ambiguous((c.intervened_or_observed, c.readout), c.context.species, claims)):
+                reason = "ambiguous_entity"
             elif pair != target:
                 reason = "entity_mismatch"
             elif c.evidence_type == "rescue_or_epistasis":
@@ -139,7 +155,7 @@ def assess_edge(edge, claims, rules):
         expected = -1 if signs == {-1} else 1
     supporting, opposing, unsigned = [], [], []
     for c in observations:
-        if c.evidence_type in ("review_or_secondary", "curated_database"):
+        if c.evidence_type in ("review_or_secondary", "curated_database") and not sign(c):
             supporting.append(c)
         elif c.evidence_type == "direct_biochemical" and c.direction == "undetermined":
             if edge.relation == "interaction" and edge.polarity == "unknown":
@@ -187,6 +203,12 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
         ignored.update(getattr(c, "ignored_events", {}))
         if reason := exclusion(c, claims):
             excluded[c.id] = reason
+            continue
+        if c.context.species.casefold() == context.species.casefold() and (
+            ambiguous(requested, context.species, claims)
+            or ambiguous((c.intervened_or_observed, c.readout, c.upstream), c.context.species, claims)
+        ):
+            excluded[c.id] = "ambiguous_entity"
             continue
         if c.evidence_type == "rescue_or_epistasis" and upstream == a and pair == (m, y):
             role = "rescue"

@@ -278,7 +278,11 @@
     "M",
     "Y"
   ],
-  "primary_extraction_queue": [],
+  "primary_extraction_queue": {
+    "supporting": [],
+    "opposing": []
+  },
+  "unsigned_secondary": [],
   "supporting": [
     "CLM-MY"
   ],

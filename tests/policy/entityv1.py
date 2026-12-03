@@ -41,3 +41,17 @@ def test_policy_dependencies_exclude_homology():
                 modules = [alias.name for alias in stmt.names] + [getattr(stmt,"module","") or ""]
                 assert not any(token in module.lower() for module in modules
                                for token in ("ortholog","homolog","l0_adapters","l3_hypothesis","targetsv1"))
+
+
+def test_ambiguous_entity(ledger):
+    for i in (1, 2):
+        ledger.append(Entity(id=f"ENT-{i}", species=CONTEXT["species"], standard_id=f"ENSG0000000000{i}",
+                             symbol=f"symbol{i}", synonyms=("shared",)))
+    ledger.append(source())
+    obs = claim("shared", "Y")
+    ledger.append(obs)
+    model = MechanismEdge(**(EDGE | dict(subject="shared", object="Y", claims=[obs.id])))
+    for report in (model.assess(ledger).report(), policy.mediation("shared", "M", "Y", Context(**CONTEXT),
+                                                                  ledger.claims(), policy.ContextRules())):
+        assert report["excluded"].get(obs.id) == "ambiguous_entity"
+        assert "shared (ambiguous)" in report["unresolved_entity"]

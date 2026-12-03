@@ -9,36 +9,41 @@ from medsci_forge.l1_ledger import Claim, Passage
 URL = "https://omnipathdb.org/interactions"
 
 
+def interactions(query, body):
+    text = body.decode()
+    items = json.loads(text)
+    if not isinstance(items, list):
+        raise ValueError("expected interaction array")
+    position = text.index("[") + 1
+    for index, item in enumerate(items):
+        position = text.index("{", position)
+        _, end = json.JSONDecoder().raw_decode(text, position)
+        excerpt = text[position:end]
+        position = end
+        if item["source"] != query["subject"] or item["is_directed"] is not True:
+            continue
+        for polarity, direction in (("positive","increase"), ("negative","decrease")):
+            for n, evidence in enumerate(item["evidences"][polarity]):
+                if evidence["resource"] != query["resource"] or evidence["dataset"] not in {"omnipath","ligrecextra"}:
+                    continue
+                pmids = sorted({str(ref) for ref in evidence["references"] if re.fullmatch(r"[1-9][0-9]*",str(ref))})
+                if pmids:
+                    locator = f"$[{index}].evidences.{polarity}[{n}]"
+                    yield excerpt, dict(locator=locator, subject=item["source"],
+                        object=item["target"], direction=direction, pmids=pmids)
+
+
+def parse(query, raw):
+    return [("curated_interaction", fields) for _, fields in interactions(query, raw)]
+
+
 def fetch(query, transport, cache=None):
     if query["resource"] not in {"Reactome", "SIGNOR"}:
         raise ValueError("unsupported curated resource")
-    excerpts = {}
     params = dict(sources=query["subject"], resources=query["resource"], license="commercial",
                   fields="sources,references,evidences", format="json")
-    def parse(body):
-        text = body.decode()
-        items = json.loads(text)
-        if not isinstance(items, list):
-            raise ValueError("expected interaction array")
-        position = text.index("[") + 1
-        for index, item in enumerate(items):
-            position = text.index("{", position)
-            _, end = json.JSONDecoder().raw_decode(text, position)
-            excerpt = text[position:end]
-            position = end
-            if item["source"] != query["subject"] or item["is_directed"] is not True:
-                continue
-            for polarity, direction in (("positive","increase"), ("negative","decrease")):
-                for n, evidence in enumerate(item["evidences"][polarity]):
-                    if evidence["resource"] != query["resource"] or evidence["dataset"] not in {"omnipath","ligrecextra"}:
-                        continue
-                    pmids = sorted({str(ref) for ref in evidence["references"] if re.fullmatch(r"[1-9][0-9]*",str(ref))})
-                    if pmids:
-                        locator = f"$[{index}].evidences.{polarity}[{n}]"
-                        excerpts[locator] = excerpt
-                        yield "curated_interaction", dict(locator=locator, subject=item["source"],
-                            object=item["target"], direction=direction, pmids=pmids)
-    result = replay("OmniPath", URL, params, transport, parse, cache)
+    result = replay("OmniPath", URL, params, transport, parse, query, cache)
+    excerpts = {fields["locator"]: text for text, fields in interactions(query, result.raw)} if result.facts else {}
     passages = tuple(Passage(source=result.source.id, locator=f.fields["locator"],
                              excerpt=excerpts[f.fields["locator"]], access="fulltext") for f in result.facts)
     return [replace(result, source=result.source.model_copy(update={"passages":passages}))]

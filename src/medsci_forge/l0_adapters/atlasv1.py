@@ -6,19 +6,25 @@ from .replayv1 import replay
 from medsci_forge.l1_ledger import digest
 
 
-def fetch(query, transport, cache=None):
+def rows(query, body):
     column = {"tissue":"Tissue", "cell_type":"Cell type"}[query["level"]]
-    def parse(body):
-        if digest(body) != query["sha256"]:
-            raise ValueError("expression table hash mismatch")
-        table = csv.DictReader(io.StringIO(body.decode("utf-8-sig")), delimiter="\t")
-        if not {"Gene", column, "nTPM"} <= set(table.fieldnames or []):
-            raise ValueError("invalid expression table")
-        for row in table:
-            if row["Gene"] == query["gene"]:
-                value = float(row["nTPM"])
-                if not math.isfinite(value) or value < 0:
-                    raise ValueError("invalid expression")
-                yield "expression", dict(subject=row["Gene"], level=query["level"], context=row[column], ntpm=value)
+    if digest(body) != query["sha256"]:
+        raise ValueError("expression table hash mismatch")
+    table = csv.DictReader(io.StringIO(body.decode("utf-8-sig")), delimiter="\t")
+    if not {"Gene", column, "nTPM"} <= set(table.fieldnames or []):
+        raise ValueError("invalid expression table")
+    for row in table:
+        if row["Gene"] == query["gene"]:
+            value = float(row["nTPM"])
+            if not math.isfinite(value) or value < 0:
+                raise ValueError("invalid expression")
+            yield "expression", dict(subject=row["Gene"], level=query["level"], context=row[column], ntpm=value)
+
+
+def parse(query, raw):
+    return list(rows(query, raw))
+
+
+def fetch(query, transport, cache=None):
     return [replay("Human Protein Atlas", query["file"], {k:query[k] for k in ("sha256","gene","level")},
-                   transport, parse, cache)]
+                   transport, parse, query, cache)]

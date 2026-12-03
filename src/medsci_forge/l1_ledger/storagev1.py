@@ -131,6 +131,15 @@ class Ledger:
             raise ValueError("replay requires a source record")
         if digest(result.raw) != src.content_hash:
             raise ValueError("response hash mismatch")
+        from medsci_forge.l0_adapters.replayv1 import derived_rows
+
+        def canonical_rows(rows):
+            return sorted(json.dumps([kind, fields], sort_keys=True, allow_nan=False)
+                          for kind, fields in rows)
+
+        expected_rows = derived_rows(result)
+        if canonical_rows(expected_rows) != canonical_rows((f.kind, f.fields) for f in result.facts):
+            raise ValueError("facts not derivable from response")
         if any(p.origin == "extracted" for p in src.passages):
             from medsci_forge.l0_adapters.literaturev1 import read_jats
             rebuilt = read_jats(result.raw, [src.identifier])
