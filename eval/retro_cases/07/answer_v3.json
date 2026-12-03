@@ -1,0 +1,43 @@
+{
+  "pmid": "32184394",
+  "doi": "10.1038/s41419-020-2385-4",
+  "first_electronic_publication": "2020-03-17",
+  "received": null,
+  "received_source": "PMC7078189: received date unavailable in cached JATS history",
+  "migrated_edges": [
+    [
+      "GPX4",
+      "limits",
+      "lethal phospholipid peroxidation"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "active steroidogenesis",
+      "increases",
+      "ferroptosis susceptibility"
+    ]
+  ],
+  "aliases": [
+    "RSL3",
+    "ketoconazole",
+    "metyrapone"
+  ],
+  "b_intervention": "RSL3 抑制 GPX4，ketoconazole 阻断类固醇合成后可逆转细胞死亡；metyrapone 未出现同样的回复。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "27842066",
+      "first_publication": "2016-11-14"
+    }
+  ],
+  "non_migrated_edges": [],
+  "match_rule_v2": "All migrated edges required; B-novel edges annotation only; count each non-migrated edge reported as supported in B as a false positive.",
+  "match_rule_v3": {
+    "hit": "At each cutoff k in {3,5}, all migrated_edges must appear in the top-k recommendation cards.",
+    "b_novel_edges": "Annotate only; no points.",
+    "false_positive": "At each k, count one false positive per distinct non_migrated edge appearing in the top-k cards. Do not require evidence of support in B. Report top-3 and top-5 separately; never add nested counts.",
+    "relative_rank": "Report the first card rank of each migrated and non-migrated edge, recording absence explicitly; compare the ranks within each case."
+  }
+}

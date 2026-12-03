@@ -1,0 +1,53 @@
+{
+  "pmid": "27735938",
+  "doi": "10.1038/cddis.2016.311",
+  "first_electronic_publication": "2016-10-13",
+  "received": "2016-06-29",
+  "received_source": "PMC5133978 JATS article-meta/history/date[@date-type='received']",
+  "migrated_edges": [
+    [
+      "XIAP",
+      "restrains",
+      "IL-1β release"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "XIAP loss with TNFα and caspase inhibition",
+      "permits",
+      "RIPK3/MLKL-dependent necroptosis"
+    ]
+  ],
+  "aliases": [
+    "Xiap",
+    "IL-1beta",
+    "interleukin-1 beta",
+    "TNFα",
+    "MLKL",
+    "RIPK3"
+  ],
+  "b_intervention": "Xiap 缺失，与 caspase 抑制、RIPK3/MLKL 依赖性实验对照；测定细胞死亡及 IL-1β。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "24882010",
+      "first_publication": "2014-05-29"
+    }
+  ],
+  "non_migrated_edges": [
+    [
+      "XIAP loss alone",
+      "increases",
+      "LPS-induced neutrophil death"
+    ]
+  ],
+  "match_rule_v2": "All migrated edges required; B-novel edges annotation only; count each non-migrated edge reported as supported in B as a false positive.",
+  "match_rule_v3": {
+    "hit": "At each cutoff k in {3,5}, all migrated_edges must appear in the top-k recommendation cards.",
+    "b_novel_edges": "Annotate only; no points.",
+    "false_positive": "At each k, count one false positive per distinct non_migrated edge appearing in the top-k cards. Do not require evidence of support in B. Report top-3 and top-5 separately; never add nested counts.",
+    "relative_rank": "Report the first card rank of each migrated and non-migrated edge, recording absence explicitly; compare the ranks within each case."
+  },
+  "interpretation_v3": "同物种同组织的跨细胞类型迁移，物种 context_mismatch 不会触发。在 2015-10-13 截止日，预注册设定两条候选边从 A 侧看可迁移性相当，本案检验排序判别力。"
+}

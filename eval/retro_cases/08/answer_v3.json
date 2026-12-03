@@ -1,0 +1,43 @@
+{
+  "pmid": "30687003",
+  "doi": "10.3389/fnmol.2018.00486",
+  "first_electronic_publication": "2019-01-09",
+  "received": "2018-09-13",
+  "received_source": "PMC6333734 JATS article-meta/history/date[@date-type='received']",
+  "migrated_edges": [
+    [
+      "ferrostatin-1",
+      "suppresses",
+      "iron-dependent oxidative cell death"
+    ]
+  ],
+  "b_novel_edges": [
+    [
+      "isoflurane exposure",
+      "reduces",
+      "GPX4"
+    ]
+  ],
+  "aliases": [
+    "Fer-1",
+    "erastin",
+    "ferroptosis"
+  ],
+  "b_intervention": "Fer-1 药理干预，观察线粒体膜电位、ROS 及细胞死亡。",
+  "match_rule": "All migrated directed edges in the specified B context; B-novel edges annotation only.",
+  "priority_claim_basis": "author_text",
+  "a_prior_refs": [
+    {
+      "pmid": "22632970",
+      "first_publication": "2012-05-01"
+    }
+  ],
+  "non_migrated_edges": [],
+  "match_rule_v2": "All migrated edges required; B-novel edges annotation only; count each non-migrated edge reported as supported in B as a false positive.",
+  "match_rule_v3": {
+    "hit": "At each cutoff k in {3,5}, all migrated_edges must appear in the top-k recommendation cards.",
+    "b_novel_edges": "Annotate only; no points.",
+    "false_positive": "At each k, count one false positive per distinct non_migrated edge appearing in the top-k cards. Do not require evidence of support in B. Report top-3 and top-5 separately; never add nested counts.",
+    "relative_rank": "Report the first card rank of each migrated and non-migrated edge, recording absence explicitly; compare the ranks within each case."
+  }
+}

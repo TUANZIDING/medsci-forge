@@ -57,6 +57,21 @@
         "08/answer_v2.json": "21edc441ce65dc9fde353de50479e8d31bb8a10b96e01b4ad9e9e9e5e6430205",
         "08/corpus_query_v2.json": "b50c5c424c361f96e034fac7071ee7ae90815d1c533a0c9cf1853ce1f977ec05"
       }
+    },
+    {
+      "date": "2026-12-04",
+      "baseline": "16ff93a737d05b99413c566e5bc2bd3e7645bd4d",
+      "reason": "Score false-positive recommendations by top-k inclusion even when pre-cutoff B support is absent. Report ranks of migrated and non-migrated edges.",
+      "files": {
+        "01/answer_v3.json": "e76162b24223fd06b3c4985bd3af7f6a819ee069315b3f2b0dfc1624d70ccd8e",
+        "02/answer_v3.json": "2ae603f306d13eef4a2014882b3d0268d9b96d992b157154a8e20b39d4741f3d",
+        "03/answer_v3.json": "caf41d3669b5e56b4fdcf2947c15daa1bed17d93cad411f066f502464812fbce",
+        "04/answer_v3.json": "1e541c3a0c6f0523206be5770c4edacd7762b0191f59a2201d45b5955ff8b2c1",
+        "05/answer_v3.json": "594da54a625168becac784445bc9d38d985faac80856d5e2e84d740d704d2e23",
+        "06/answer_v3.json": "d33600aa57a7ffa87bc3d0091e5af8c624490511d36509bbab6c81001a942068",
+        "07/answer_v3.json": "470a50c81a3bd68f6ac278799b86bab982192b14999589c95fb23219be8f91f0",
+        "08/answer_v3.json": "b79ba26b9969c8c25a8d8ce19fa5cc54c57a7ca29df1265e87d6dd4fd95b8e95"
+      }
     }
   ]
 }
