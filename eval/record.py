@@ -17,7 +17,10 @@ def guard(root):
             raise PermissionError("Blind worker cannot start a child process")
         if event != "open" or isinstance(args[0], int):
             return
-        path = Path(os.fsdecode(args[0])).resolve()
+        requested = Path(os.fsdecode(args[0]))
+        path = requested.resolve()
+        if ".collab" in requested.parts or ".collab" in path.parts:
+            raise PermissionError("Blind worker cannot read collaboration files")
         if path.is_relative_to(root) and path not in allowed:
             raise PermissionError(f"Sealed research file: {path.name}")
         if any(part in (".git", ".retro-cache", "_sealed") for part in path.parts) or path.name in ("answer.json","candidates.md","manifest.json"):

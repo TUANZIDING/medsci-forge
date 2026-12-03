@@ -147,3 +147,20 @@ def test_recent_frontier_includes_all_cutoff_date_ties():
     rows, hits = recent(Transport(), "frozen", limit=2)
     from medsci_forge.eval.corpusv1 import rank
     assert hits == 17 and rank(rows.items(), "2020-12-31", "recent", {}, 2) == ["3", "2"]
+
+
+@pytest.mark.parametrize("worker", ["record.py", "冻结语料v1.py"])
+def test_blind_workers_deny_collaboration_files(worker, tmp_path):
+    file = tmp_path / ".collab" / "reviews" / "example.md"
+    file.parent.mkdir(parents=True)
+    file.write_text("private review")
+    script = """import runpy,sys
+from pathlib import Path
+worker = runpy.run_path(sys.argv[1])
+if 'guard_coordinator' in worker:
+    worker['guard_coordinator']()
+Path(sys.argv[2]).read_bytes()
+"""
+    result = subprocess.run([sys.executable, "-c", script, str(EVAL / worker), str(file)],
+                            capture_output=True, text=True)
+    assert result.returncode and "PermissionError" in result.stderr

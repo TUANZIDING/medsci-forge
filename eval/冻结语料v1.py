@@ -31,7 +31,10 @@ def guard_coordinator():
     def audit(event, args):
         if event != "open" or isinstance(args[0], int):
             return
-        path = Path(os.fsdecode(args[0])).resolve()
+        requested = Path(os.fsdecode(args[0]))
+        path = requested.resolve()
+        if ".collab" in requested.parts or ".collab" in path.parts:
+            raise PermissionError("Blind worker cannot read collaboration files")
         if path.is_relative_to(ROOT) and path not in allowed:
             raise PermissionError(f"Sealed research file: {path.name}")
         if path.is_relative_to(CACHE.parent) and (
