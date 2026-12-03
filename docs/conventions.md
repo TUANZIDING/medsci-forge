@@ -14,3 +14,9 @@
 ## 复现
 
 在项目根运行 .venv/bin/python -m tests.interfaces.demov1 可重印演示。运行 .venv/bin/medsci-forge --help 查看入口。source verify IDENTIFIER --offline 默认不读取缓存也不访问网络。--live 才请求提供方。source read-jats FILE IDENTIFIER 从本地 JATS 正文提取已匹配文献的 Methods/Results 段落。通过题录身份核对只登记 exists，无法获取响应时不创建代表原文的 Source。
+
+## 第 1.1 阶段修订
+
+物种始终参与背景比较。登记 Claim 时逐条校对 Source 已登记的片段（含来源、位置、文本和访问类型）。Phase-1 历史材料可回看；缺来源登记或缺回复结局的旧观察不充当肯定证据。证据类型缺失的旧记录不自动重分类。纯函数可用于规则演算；对真实账本的结论应从同一只读快照载入 Claim、来源和状态事件。claim status-event FILE 追加 EVT 编号事件，同层按事件时间更新视图，时间相同按追加顺序。原始 Claim 哈希保持可复核。
+
+边评估可返回 asserted_only（二手）、associated（相关）、perturbation_supported（单向）、bidirectionally_supported（双向）、direct（直接）、direct_unsigned（直接但不能确定极性）、contested（正反并存）、contradicted（只有反证）和 insufficient_evidence（不足）。中介另有 parallel_readouts_only、partial_mediation_evidence、mediation_supported、context_mismatch、direction_inconsistent。报告列出反证和排除理由；unverified_sources 标出已采用但尚待核验的来源。符号乘积不一致作为当前规则下的方向警示；复杂背景中的多路径效应仍须科学复核。

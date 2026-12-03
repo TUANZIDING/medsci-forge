@@ -4,7 +4,7 @@ import json
 import re
 from typing import Annotated, Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator, ValidationInfo
 
 Text = Annotated[str, Field(min_length=1)]
 Hash = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
@@ -83,6 +83,7 @@ class Claim(Contract):
     readout: Text
     direction: Literal["increase", "decrease", "no_effect", "undetermined"]
     context: Context
+    rescue_outcome: Literal["attenuated", "abolished", "unchanged", "enhanced"] | None = None
     upstream: Text | None = None
     effect_comparison: Literal["upstream_effect_with_vs_without_mediator_intervention"] | None = None
     null_class: Literal["measurement_failure", "uninterpretable", "imprecise", "informative_null"] | None = None
@@ -95,7 +96,12 @@ class Claim(Contract):
     status: EvidenceStatus = EvidenceStatus()
 
     @model_validator(mode="after")
-    def check_passages(self) -> Self:
+    def check_passages(self, info: ValidationInfo) -> Self:
+        legacy = bool(info.context and info.context.get("legacy"))
+        if (self.evidence_type == "rescue_or_epistasis") != (self.rescue_outcome is not None) and not legacy:
+            raise ValueError("rescue_outcome is required exclusively for rescue evidence")
+        if self.rescue_outcome and (self.rescue_outcome == "unchanged") != (self.direction == "no_effect"):
+            raise ValueError("unchanged rescue must be classified as a no-effect observation")
         if any(p.source not in self.sources for p in self.passages):
             raise ValueError("passage outside cited sources")
         if not self.passages:
@@ -119,3 +125,16 @@ class Receipt(Contract):
 
     def matches(self, artifact: str, content: bytes) -> bool:
         return self.artifact == artifact and digest(content) == self.content_hash
+
+class EvidenceStatusEvent(Contract):
+    id: Annotated[str, Field(pattern=r"^EVT-[A-Za-z0-9]+$")]
+    claim: ClaimID
+    layer: Literal["exists", "supports", "method_checked", "editorial"]
+    value: Text
+    review: SupportReview
+    at: AwareDatetime
+
+    @model_validator(mode="after")
+    def check_value(self) -> Self:
+        EvidenceStatus.model_validate({self.layer: self.value})
+        return self

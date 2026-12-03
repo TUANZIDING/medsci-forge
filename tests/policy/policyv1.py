@@ -2,7 +2,7 @@ from tests.supportv1 import *
 
 
 # LESSONS 2026-11-23 反证、机制链与前期材料：平行读数不能单独确立中介。
-def test_parallel_readouts_do_not_establish_mediation(ledger):
+def test_illegal_mediation_relation_is_rejected(ledger):
     ledger.append(Source(**SOURCE))
     ledger.append(Claim(**(CLAIM | dict(text="fixture parallel readouts without mediation experiment"))))
     try:

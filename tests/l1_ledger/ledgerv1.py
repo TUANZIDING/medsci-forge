@@ -39,7 +39,7 @@ def test_review_bound_to_input_bytes():
 def test_external_reference_scan(ledger):
     # Synthetic parser tokens only. No public records are asserted or retrieved.
     for kind, identifier in [("doi", "10.0000/fixture(a)"), ("pmid", "999999999999999")]:
-        ledger.append(Source(**(SOURCE | dict(id=f"SRC-{kind}", kind=kind, identifier=identifier))))
+        ledger.append(Source(**(SOURCE | dict(id=f"SRC-{kind}", passages=[], kind=kind, identifier=identifier))))
     check = ledger.check_text("PMID: 999999999999999；(10.0000/FIXTURE(a)). SRC-pmid")
     assert check.ok
     check = ledger.check_text("未知CLM-other，PMID：00000000，doi:10.0000/fixture-missing。")

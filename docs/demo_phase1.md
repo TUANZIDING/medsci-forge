@@ -11,6 +11,21 @@
     "M_to_Y",
     "rescue"
   ],
+  "excluded": {},
+  "negative_evidence": [],
+  "direction_check": {
+    "A_to_M": {
+      "CLM-AM": 1
+    },
+    "M_to_Y": {},
+    "A_to_Y": {
+      "CLM-AY": 1
+    }
+  },
+  "provisional": true,
+  "unverified_sources": [
+    "SRC-d1cfe280e280"
+  ],
   "claims": {
     "A_to_M": [
       "CLM-AM"
@@ -33,6 +48,24 @@
   "grade": "partial_mediation_evidence",
   "missing": [
     "rescue"
+  ],
+  "excluded": {},
+  "negative_evidence": [],
+  "direction_check": {
+    "A_to_M": {
+      "CLM-AM": 1
+    },
+    "M_to_Y": {
+      "CLM-MY": 1
+    },
+    "A_to_Y": {
+      "CLM-AY": 1
+    }
+  },
+  "provisional": true,
+  "unverified_sources": [
+    "SRC-c9beaff18053",
+    "SRC-d1cfe280e280"
   ],
   "claims": {
     "A_to_M": [
@@ -58,6 +91,26 @@
   "grade": "context_mismatch",
   "missing": [
     "rescue"
+  ],
+  "excluded": {
+    "CLM-foreign": "context_mismatch:species"
+  },
+  "negative_evidence": [],
+  "direction_check": {
+    "A_to_M": {
+      "CLM-AM": 1
+    },
+    "M_to_Y": {
+      "CLM-MY": 1
+    },
+    "A_to_Y": {
+      "CLM-AY": 1
+    }
+  },
+  "provisional": true,
+  "unverified_sources": [
+    "SRC-c9beaff18053",
+    "SRC-d1cfe280e280"
   ],
   "claims": {
     "A_to_M": [
@@ -89,6 +142,27 @@
 {
   "grade": "mediation_supported",
   "missing": [],
+  "excluded": {
+    "CLM-foreign": "context_mismatch:species"
+  },
+  "negative_evidence": [],
+  "direction_check": {
+    "A_to_M": {
+      "CLM-AM": 1
+    },
+    "M_to_Y": {
+      "CLM-MY": 1
+    },
+    "A_to_Y": {
+      "CLM-AY": 1
+    }
+  },
+  "provisional": true,
+  "unverified_sources": [
+    "SRC-17a329631f0a",
+    "SRC-c9beaff18053",
+    "SRC-d1cfe280e280"
+  ],
   "claims": {
     "A_to_M": [
       "CLM-AM"
@@ -126,6 +200,13 @@
   "opposing": [
     "CLM-opposite"
   ],
+  "excluded": {},
+  "provisional": true,
+  "unverified_sources": [
+    "SRC-afdba94badcc",
+    "SRC-c9beaff18053"
+  ],
+  "unsigned": [],
   "reason": {
     "CLM-MY": [
       "perturbation_gain",
@@ -147,6 +228,29 @@
 {
   "grade": "contested",
   "missing": [],
+  "excluded": {
+    "CLM-foreign": "context_mismatch:species"
+  },
+  "negative_evidence": [],
+  "direction_check": {
+    "A_to_M": {
+      "CLM-AM": 1
+    },
+    "M_to_Y": {
+      "CLM-MY": 1,
+      "CLM-opposite": -1
+    },
+    "A_to_Y": {
+      "CLM-AY": 1
+    }
+  },
+  "provisional": true,
+  "unverified_sources": [
+    "SRC-17a329631f0a",
+    "SRC-afdba94badcc",
+    "SRC-c9beaff18053",
+    "SRC-d1cfe280e280"
+  ],
   "claims": {
     "A_to_M": [
       "CLM-AM"

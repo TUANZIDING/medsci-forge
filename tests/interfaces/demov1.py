@@ -30,6 +30,8 @@ def demonstration(work):
         source = "SRC-" + sha256(path.read_bytes()).hexdigest()[:12]
         if source not in registered:
             cli("ledger", "add-source", payload=dict(id=source, kind="file", identifier=path.name,
+                passages=[dict(source=source,locator=f"行 {n}",excerpt=line,access="fulltext")
+                          for n,line in enumerate(path.read_text().splitlines()[1:],2)],
                 acquired_at=TIME, acquisition_method="fictional fixture", content_hash=sha256(path.read_bytes()).hexdigest()))
             registered.add(source)
         text = path.read_text().splitlines()[line-1]
@@ -37,7 +39,7 @@ def demonstration(work):
             passages=[dict(source=source, locator=f"行 {line}", excerpt=text, access="fulltext")],
             status=dict(supports="supported"), review=dict(mode="human", assessor="模拟审阅者 fixture",
                 at=TIME, reason="逐行核对虚构文本的操纵、读出与背景"), evidence_type=kind,
-            intervened_or_observed=subject, readout=readout, direction=direction, upstream=upstream,
+            intervened_or_observed=subject, readout=readout, direction=direction, upstream=upstream, rescue_outcome="attenuated" if upstream else None,
             effect_comparison="upstream_effect_with_vs_without_mediator_intervention" if upstream else None,
             context=context | (dict(species="乙") if foreign else {})))
     registered = set()

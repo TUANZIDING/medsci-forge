@@ -23,6 +23,7 @@ CONTEXT = dict(species="fixture", tissue="fixture", cell_type="fixture", disease
 CLAIM.update(evidence_type="observational_correlation", intervened_or_observed="fixture A",
              readout="fixture B", direction="increase", context=CONTEXT,
              passages=[dict(source="SRC-fixture", locator="fixture para 1", excerpt="fixture observation", access="fulltext")])
+SOURCE["passages"] = CLAIM["passages"]
 EDGE = dict(id="EDGE-fixture", subject="fixture A", object="fixture B", relation="association",
             polarity="unknown", context=CONTEXT, claims=["CLM-fixture"], curated_by="fixture")
 
