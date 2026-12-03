@@ -51,3 +51,99 @@ def test_missing_citation_record():
     from medsci_forge.eval.corpusv1 import rank
     with pytest.raises(ValueError,match="Missing citation records for PMID: 2"):
         rank([("2","2020-01-01")],"2020-12-31","historical",{})
+
+
+def test_citation_paging_uses_query_parameters_and_actual_page_size():
+    read_pages = runpy.run_path(str(EVAL / "冻结语料v1.py"))["citation_pages"]
+
+    class Transport:
+        def get(self, route, *, page, pageSize):
+            assert route == "MED/42/citations"
+            assert pageSize == 1000
+            rows = ["1", "2"] if page == 1 else ["2"]
+            return {
+                "request": {"offSet": (page - 1) * 2, "pageSize": 2},
+                "hitCount": 3,
+                "citationList": {"citation": [{"source": "MED", "id": key} for key in rows]},
+            }
+
+    assert read_pages(Transport(), "42") == ({("MED", "1"), ("MED", "2")}, 2, False)
+
+
+@pytest.mark.parametrize("name", ["probe.json", "corpus_query_v2.json", "answer_v2.json", "answer_v3.json"])
+def test_network_coordinator_denies_registered_material(name):
+    code = (
+        "import runpy,sys; from pathlib import Path; worker=runpy.run_path(sys.argv[1]); "
+        "worker['guard_coordinator'](); (worker['ROOT']/'01'/sys.argv[2]).read_bytes()"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code, str(EVAL / "冻结语料v1.py"), name], capture_output=True, text=True
+    )
+    assert result.returncode and "PermissionError" in result.stderr
+
+
+def test_frozen_corpora_are_bound_to_query_and_cutoff():
+    import hashlib
+    import json
+    from medsci_forge.eval.corpusv1 import query, rank
+
+    root = EVAL / "retro_cases"
+    manifest = json.loads((root / "manifest.json").read_text())
+    files = {name: digest for entry in manifest["amendments"] for name, digest in entry["files"].items()}
+    for path in root.glob("[0-9][0-9]/corpus_recent.json"):
+        data = json.loads(path.read_bytes())
+        ctx = json.loads((path.parent / "input.json").read_bytes())
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == files[path.relative_to(root).as_posix()]
+        assert data["query"] == query(ctx["A"], ctx["cutoff"])
+        assert data["query_sha256"] == hashlib.sha256(data["query"].encode()).hexdigest()
+        rows = [(r["pmid"], r["firstPublicationDate"]) for r in data["records"]]
+        assert [p for p, _ in rows] == rank(rows, ctx["cutoff"], "recent", {}, limit=data["limit"])
+
+
+def test_citation_cap_reports_lower_bound():
+    read_pages = runpy.run_path(str(EVAL / "冻结语料v1.py"))["citation_pages"]
+
+    class Transport:
+        def get(self, route, *, page, pageSize):
+            return {
+                "request": {"offSet": page - 1, "pageSize": 1},
+                "hitCount": 21,
+                "citationList": {"citation": [{"source": "MED", "id": str(page)}]},
+            }
+
+    identities, pages, truncated = read_pages(Transport(), "42")
+    assert pages == 20 and truncated
+    assert len(identities) == 20
+
+
+def test_case_failure_limit_precedes_retry(tmp_path, monkeypatch):
+    from urllib.error import HTTPError
+
+    worker = runpy.run_path(str(EVAL / "冻结语料v1.py"))
+    net = worker["Transport"](tmp_path)
+
+    def limited(*args, **kwargs):
+        raise HTTPError("fixture", 429, "rate limited", {}, None)
+
+    monkeypatch.setitem(net.get.__globals__, "urlopen", limited)
+    with pytest.raises(worker["CaseStopped"], match="40%"):
+        net.get("search", query="fixture")
+    assert net.stats == {"requests": 1, "failures": 1, "http429": 1}
+    assert not list(tmp_path.iterdir())
+
+
+def test_recent_frontier_includes_all_cutoff_date_ties():
+    recent = runpy.run_path(str(EVAL / "冻结语料v1.py"))["recent_frontier"]
+
+    class Transport:
+        def get(self, route, *, query, sort, cursorMark, pageSize, resultType):
+            assert query == "frozen" and sort == "FIRST_PDATE_D desc"
+            batch = [("3", "2020-01-02"), ("4", "2020-01-01")] if cursorMark == "*" else [
+                ("2", "2020-01-01"), ("7", "2019-12-31")
+            ]
+            return {"hitCount": 17, "nextCursorMark": "next",
+                    "resultList": {"result": [{"pmid": p, "firstPublicationDate": d} for p, d in batch]}}
+
+    rows, hits = recent(Transport(), "frozen", limit=2)
+    from medsci_forge.eval.corpusv1 import rank
+    assert hits == 17 and rank(rows.items(), "2020-12-31", "recent", {}, 2) == ["3", "2"]

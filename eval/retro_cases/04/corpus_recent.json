@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"cardiomyopathy\" AND (TITLE_ABS:\"cardiomyocytes\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2021-03-09]",
+  "query_sha256": "d4c27815312462c69946074af4b7b39925263d640daf35ae1a6701c73f3e3668",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:54:56.606193+00:00",
+  "cutoff": "2021-03-09",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "33687611",
+      "firstPublicationDate": "2021-03-09"
+    },
+    {
+      "pmid": "33762947",
+      "firstPublicationDate": "2021-03-08"
+    },
+    {
+      "pmid": "33763154",
+      "firstPublicationDate": "2021-03-08"
+    },
+    {
+      "pmid": "33754028",
+      "firstPublicationDate": "2021-03-04"
+    },
+    {
+      "pmid": "33784018",
+      "firstPublicationDate": "2021-03-01"
+    },
+    {
+      "pmid": "33909769",
+      "firstPublicationDate": "2021-03-01"
+    },
+    {
+      "pmid": "35012372",
+      "firstPublicationDate": "2021-03-01"
+    },
+    {
+      "pmid": "33639992",
+      "firstPublicationDate": "2021-02-27"
+    },
+    {
+      "pmid": "33673574",
+      "firstPublicationDate": "2021-02-27"
+    },
+    {
+      "pmid": "33637715",
+      "firstPublicationDate": "2021-02-26"
+    },
+    {
+      "pmid": "33636116",
+      "firstPublicationDate": "2021-02-25"
+    },
+    {
+      "pmid": "33619211",
+      "firstPublicationDate": "2021-02-22"
+    },
+    {
+      "pmid": "33605084",
+      "firstPublicationDate": "2021-02-18"
+    },
+    {
+      "pmid": "33670616",
+      "firstPublicationDate": "2021-02-18"
+    },
+    {
+      "pmid": "33718370",
+      "firstPublicationDate": "2021-02-16"
+    },
+    {
+      "pmid": "33586458",
+      "firstPublicationDate": "2021-02-15"
+    },
+    {
+      "pmid": "33579193",
+      "firstPublicationDate": "2021-02-12"
+    },
+    {
+      "pmid": "33558521",
+      "firstPublicationDate": "2021-02-08"
+    },
+    {
+      "pmid": "33547878",
+      "firstPublicationDate": "2021-02-06"
+    },
+    {
+      "pmid": "33604360",
+      "firstPublicationDate": "2021-02-02"
+    },
+    {
+      "pmid": "33953853",
+      "firstPublicationDate": "2021-02-01"
+    },
+    {
+      "pmid": "34567727",
+      "firstPublicationDate": "2021-01-27"
+    },
+    {
+      "pmid": "33574984",
+      "firstPublicationDate": "2021-01-26"
+    },
+    {
+      "pmid": "33503868",
+      "firstPublicationDate": "2021-01-25"
+    },
+    {
+      "pmid": "33503985",
+      "firstPublicationDate": "2021-01-25"
+    },
+    {
+      "pmid": "33569379",
+      "firstPublicationDate": "2021-01-25"
+    },
+    {
+      "pmid": "33553168",
+      "firstPublicationDate": "2021-01-21"
+    },
+    {
+      "pmid": "33469076",
+      "firstPublicationDate": "2021-01-19"
+    },
+    {
+      "pmid": "33478057",
+      "firstPublicationDate": "2021-01-19"
+    },
+    {
+      "pmid": "33536940",
+      "firstPublicationDate": "2021-01-18"
+    },
+    {
+      "pmid": "33430602",
+      "firstPublicationDate": "2021-01-12"
+    },
+    {
+      "pmid": "33597877",
+      "firstPublicationDate": "2021-01-12"
+    },
+    {
+      "pmid": "33413413",
+      "firstPublicationDate": "2021-01-07"
+    },
+    {
+      "pmid": "33463061",
+      "firstPublicationDate": "2021-01-01"
+    },
+    {
+      "pmid": "33033063",
+      "firstPublicationDate": "2020-12-18"
+    },
+    {
+      "pmid": "33376302",
+      "firstPublicationDate": "2020-12-18"
+    },
+    {
+      "pmid": "33603537",
+      "firstPublicationDate": "2020-12-14"
+    },
+    {
+      "pmid": "33362579",
+      "firstPublicationDate": "2020-12-10"
+    },
+    {
+      "pmid": "33377640",
+      "firstPublicationDate": "2020-12-01"
+    },
+    {
+      "pmid": "33258101",
+      "firstPublicationDate": "2020-11-30"
+    },
+    {
+      "pmid": "33208022",
+      "firstPublicationDate": "2020-11-19"
+    },
+    {
+      "pmid": "33188007",
+      "firstPublicationDate": "2020-11-13"
+    },
+    {
+      "pmid": "33189984",
+      "firstPublicationDate": "2020-11-01"
+    },
+    {
+      "pmid": "33197770",
+      "firstPublicationDate": "2020-11-01"
+    },
+    {
+      "pmid": "33777675",
+      "firstPublicationDate": "2020-11-01"
+    },
+    {
+      "pmid": "33128488",
+      "firstPublicationDate": "2020-10-31"
+    },
+    {
+      "pmid": "33129330",
+      "firstPublicationDate": "2020-10-31"
+    },
+    {
+      "pmid": "33225249",
+      "firstPublicationDate": "2020-10-28"
+    },
+    {
+      "pmid": "33110103",
+      "firstPublicationDate": "2020-10-27"
+    },
+    {
+      "pmid": "33148509",
+      "firstPublicationDate": "2020-10-24"
+    },
+    {
+      "pmid": "33195237",
+      "firstPublicationDate": "2020-10-22"
+    },
+    {
+      "pmid": "33294288",
+      "firstPublicationDate": "2020-10-15"
+    },
+    {
+      "pmid": "33048975",
+      "firstPublicationDate": "2020-10-13"
+    },
+    {
+      "pmid": "33050121",
+      "firstPublicationDate": "2020-10-09"
+    },
+    {
+      "pmid": "32881390",
+      "firstPublicationDate": "2020-10-08"
+    },
+    {
+      "pmid": "33028885",
+      "firstPublicationDate": "2020-10-07"
+    },
+    {
+      "pmid": "33134326",
+      "firstPublicationDate": "2020-10-07"
+    },
+    {
+      "pmid": "33020536",
+      "firstPublicationDate": "2020-10-05"
+    },
+    {
+      "pmid": "33115945",
+      "firstPublicationDate": "2020-10-01"
+    },
+    {
+      "pmid": "32998746",
+      "firstPublicationDate": "2020-09-30"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"myeloid cells\" AND (TITLE_ABS:\"dendritic cells\" OR TITLE_ABS:\"macrophages\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2015-10-13]",
+  "query_sha256": "8e361135cdd4af2ecaa90280ded2804f0233a290e420986578d6e1fcbc63fdc1",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:55:09.606542+00:00",
+  "cutoff": "2015-10-13",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "26458768",
+      "firstPublicationDate": "2015-10-12"
+    },
+    {
+      "pmid": "26445168",
+      "firstPublicationDate": "2015-10-07"
+    },
+    {
+      "pmid": "26378024",
+      "firstPublicationDate": "2015-10-01"
+    },
+    {
+      "pmid": "26491228",
+      "firstPublicationDate": "2015-09-30"
+    },
+    {
+      "pmid": "26413839",
+      "firstPublicationDate": "2015-09-28"
+    },
+    {
+      "pmid": "26399387",
+      "firstPublicationDate": "2015-09-23"
+    },
+    {
+      "pmid": "26369556",
+      "firstPublicationDate": "2015-09-15"
+    },
+    {
+      "pmid": "26349659",
+      "firstPublicationDate": "2015-09-09"
+    },
+    {
+      "pmid": "26441968",
+      "firstPublicationDate": "2015-09-08"
+    },
+    {
+      "pmid": "26347472",
+      "firstPublicationDate": "2015-09-07"
+    },
+    {
+      "pmid": "26337837",
+      "firstPublicationDate": "2015-09-01"
+    },
+    {
+      "pmid": "26320138",
+      "firstPublicationDate": "2015-08-28"
+    },
+    {
+      "pmid": "26284939",
+      "firstPublicationDate": "2015-08-18"
+    },
+    {
+      "pmid": "26173808",
+      "firstPublicationDate": "2015-08-12"
+    },
+    {
+      "pmid": "26408258",
+      "firstPublicationDate": "2015-08-01"
+    },
+    {
+      "pmid": "26130503",
+      "firstPublicationDate": "2015-07-01"
+    },
+    {
+      "pmid": "26090662",
+      "firstPublicationDate": "2015-06-19"
+    },
+    {
+      "pmid": "26080709",
+      "firstPublicationDate": "2015-06-17"
+    },
+    {
+      "pmid": "26032178",
+      "firstPublicationDate": "2015-06-02"
+    },
+    {
+      "pmid": "26020782",
+      "firstPublicationDate": "2015-05-28"
+    },
+    {
+      "pmid": "26009878",
+      "firstPublicationDate": "2015-05-25"
+    },
+    {
+      "pmid": "25982370",
+      "firstPublicationDate": "2015-05-16"
+    },
+    {
+      "pmid": "25957306",
+      "firstPublicationDate": "2015-05-08"
+    },
+    {
+      "pmid": "25947229",
+      "firstPublicationDate": "2015-05-07"
+    },
+    {
+      "pmid": "25939769",
+      "firstPublicationDate": "2015-05-05"
+    },
+    {
+      "pmid": "25938500",
+      "firstPublicationDate": "2015-05-04"
+    },
+    {
+      "pmid": "25888637",
+      "firstPublicationDate": "2015-05-01"
+    },
+    {
+      "pmid": "25897174",
+      "firstPublicationDate": "2015-04-20"
+    },
+    {
+      "pmid": "25902531",
+      "firstPublicationDate": "2015-04-20"
+    },
+    {
+      "pmid": "25874599",
+      "firstPublicationDate": "2015-04-15"
+    },
+    {
+      "pmid": "25872742",
+      "firstPublicationDate": "2015-04-14"
+    },
+    {
+      "pmid": "25874713",
+      "firstPublicationDate": "2015-04-13"
+    },
+    {
+      "pmid": "25840995",
+      "firstPublicationDate": "2015-04-03"
+    },
+    {
+      "pmid": "25816132",
+      "firstPublicationDate": "2015-03-27"
+    },
+    {
+      "pmid": "25799045",
+      "firstPublicationDate": "2015-03-23"
+    },
+    {
+      "pmid": "25799053",
+      "firstPublicationDate": "2015-03-23"
+    },
+    {
+      "pmid": "25821842",
+      "firstPublicationDate": "2015-03-19"
+    },
+    {
+      "pmid": "25777360",
+      "firstPublicationDate": "2015-03-17"
+    },
+    {
+      "pmid": "25809903",
+      "firstPublicationDate": "2015-03-14"
+    },
+    {
+      "pmid": "25765318",
+      "firstPublicationDate": "2015-03-13"
+    },
+    {
+      "pmid": "25760631",
+      "firstPublicationDate": "2015-03-11"
+    },
+    {
+      "pmid": "25732304",
+      "firstPublicationDate": "2015-03-02"
+    },
+    {
+      "pmid": "25732305",
+      "firstPublicationDate": "2015-03-02"
+    },
+    {
+      "pmid": "26213713",
+      "firstPublicationDate": "2015-03-01"
+    },
+    {
+      "pmid": "25687736",
+      "firstPublicationDate": "2015-02-17"
+    },
+    {
+      "pmid": "25680479",
+      "firstPublicationDate": "2015-02-01"
+    },
+    {
+      "pmid": "25623142",
+      "firstPublicationDate": "2015-01-27"
+    },
+    {
+      "pmid": "25615614",
+      "firstPublicationDate": "2015-01-23"
+    },
+    {
+      "pmid": "25609235",
+      "firstPublicationDate": "2015-01-22"
+    },
+    {
+      "pmid": "25552371",
+      "firstPublicationDate": "2014-12-30"
+    },
+    {
+      "pmid": "25624956",
+      "firstPublicationDate": "2014-12-29"
+    },
+    {
+      "pmid": "25464008",
+      "firstPublicationDate": "2014-12-02"
+    },
+    {
+      "pmid": "25419575",
+      "firstPublicationDate": "2014-11-24"
+    },
+    {
+      "pmid": "25375837",
+      "firstPublicationDate": "2014-11-06"
+    },
+    {
+      "pmid": "25372388",
+      "firstPublicationDate": "2014-11-05"
+    },
+    {
+      "pmid": "25447230",
+      "firstPublicationDate": "2014-10-29"
+    },
+    {
+      "pmid": "25348463",
+      "firstPublicationDate": "2014-10-28"
+    },
+    {
+      "pmid": "25352637",
+      "firstPublicationDate": "2014-10-28"
+    },
+    {
+      "pmid": "25392710",
+      "firstPublicationDate": "2014-10-24"
+    },
+    {
+      "pmid": "25316883",
+      "firstPublicationDate": "2014-10-14"
+    }
+  ]
+}

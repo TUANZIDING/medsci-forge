@@ -86,6 +86,20 @@
         "01 照常录制。全史仅 8 篇，limit=60 无法达到，预期不满足 minimum_distinct_edges=8；不得因预判不利提前剔除，由门槛自行判定并如实报告。"
       ],
       "cost_note": "上述请求量为依据阶段 A 实测篇数计算的估算，分页、日期解析与重试会增加实际次数。"
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "停点 B，封存成功完成的排序快照。失败的排序保留运行记录。",
+      "files": {
+        "01/corpus_recent.json": "af576a4c25847ea1690a053a8e2c56ca1a714b996b5b099bca3b223698fe8457",
+        "02/corpus_recent.json": "bbc6e33ab7a089ef829d640443d0c4de4f6b4263f836b019b18e9376dcc33f29",
+        "03/corpus_recent.json": "71074ceac1ee9af933f2f3587bf376092866611ed6b60fd3fb6ee74e81e56596",
+        "04/corpus_recent.json": "7e5dd50c78ed5bf723b53ac938f98fe7f6ac0869ae6b5a63079fb68cea5c2d40",
+        "05/corpus_recent.json": "8b63cfec08eff498c7c58f93b9d9565aa4313ccc1ee03d0cfcd4fe87096d07a5",
+        "06/corpus_recent.json": "309ba665014c0428b54755cebb246988b5f3f0593cca26fcb3d17f6556096e83",
+        "07/corpus_recent.json": "9ae3c7adcb40d670d537c54de58ca6afcaec4304babdefa66302c036de66ef40",
+        "08/corpus_recent.json": "3276cede5e6b52590ec3271c7dea1aeb057937b842403841f6ae8bbdd8ac944c"
+      }
     }
   ]
 }

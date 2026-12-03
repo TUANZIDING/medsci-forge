@@ -1,0 +1,265 @@
+[
+  {
+    "case": "01",
+    "truncated": {},
+    "unavailable": {
+      "20673333": {
+        "citations_unavailable": true,
+        "reason": "HTTP 404，首次施引请求后触发整案停止；未重试。"
+      }
+    },
+    "frozen": {
+      "recent": 8
+    },
+    "eligible": 8,
+    "status": "stopped",
+    "reason": "CaseStopped: Failure rate >40%: HTTP Error 404: ",
+    "stats": {
+      "requests": 2,
+      "failures": 1
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 8,
+        "verified_distinct_title_edges_lower_bound": 7,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": null,
+        "answer_mechanism_present": null
+      }
+    },
+    "unattempted_historical_candidates": 7
+  },
+  {
+    "case": "02",
+    "truncated": {},
+    "unavailable": {},
+    "frozen": {
+      "recent": 60
+    },
+    "historical_unavailable": true,
+    "historical_reason": "request budget",
+    "eligible": 10456,
+    "status": "complete",
+    "stats": {
+      "requests": 11
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null,
+        "answer_index_screen": "essential_entity_not_found_in_index"
+      }
+    },
+    "postfreeze_index_audit": {
+      "corpus_sha256": "bbc6e33ab7a089ef829d640443d0c4de4f6b4263f836b019b18e9376dcc33f29",
+      "terms": [
+        "G3BP1",
+        "G3BP-1",
+        "G3BPs",
+        "Ras GTPase-activating protein-binding protein 1"
+      ],
+      "abstracts_available": 60,
+      "mentions": [],
+      "indexed_count": 60
+    },
+    "postfreeze_audit_stats": {
+      "requests": 3
+    }
+  },
+  {
+    "case": "03",
+    "truncated": {},
+    "unavailable": {
+      "16700921": {
+        "citations_unavailable": true,
+        "reason": "HTTP 404，首次施引请求后触发整案停止；未重试。"
+      }
+    },
+    "frozen": {
+      "recent": 60
+    },
+    "eligible": 124,
+    "status": "stopped",
+    "reason": "CaseStopped: Failure rate >40%: HTTP Error 404: ",
+    "stats": {
+      "requests": 2,
+      "failures": 1
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null
+      }
+    },
+    "unattempted_historical_candidates": 123
+  },
+  {
+    "case": "04",
+    "truncated": {},
+    "unavailable": {
+      "9105042": {
+        "citations_unavailable": true,
+        "reason": "HTTP 404，首次施引请求后触发整案停止；未重试。"
+      }
+    },
+    "frozen": {
+      "recent": 60
+    },
+    "eligible": 695,
+    "status": "stopped",
+    "reason": "CaseStopped: Failure rate >40%: HTTP Error 404: ",
+    "stats": {
+      "requests": 2,
+      "failures": 1
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null
+      }
+    },
+    "unattempted_historical_candidates": 694
+  },
+  {
+    "case": "05",
+    "truncated": {},
+    "unavailable": {},
+    "frozen": {
+      "recent": 60
+    },
+    "historical_unavailable": true,
+    "historical_reason": "request budget",
+    "status": "complete",
+    "stats": {
+      "requests": 64,
+      "failures": 6
+    },
+    "enumeration_note": "首次按相关度分页：接口报告 55888，实际去重 55883。改用同一 query 按首次发表日递减取齐第 60 名同日组。",
+    "eligible": 55888,
+    "frontier_candidates": 1000,
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null,
+        "answer_index_screen": "essential_entity_not_found_in_index"
+      }
+    },
+    "postfreeze_index_audit": {
+      "corpus_sha256": "8b63cfec08eff498c7c58f93b9d9565aa4313ccc1ee03d0cfcd4fe87096d07a5",
+      "terms": [
+        "DHODH",
+        "dihydroorotate dehydrogenase",
+        "dihydro-orotate dehydrogenase"
+      ],
+      "abstracts_available": 60,
+      "mentions": [],
+      "indexed_count": 60
+    },
+    "postfreeze_audit_stats": {
+      "requests": 3,
+      "failures": 0
+    }
+  },
+  {
+    "case": "06",
+    "truncated": {},
+    "unavailable": {
+      "375965": {
+        "citations_unavailable": true,
+        "reason": "HTTP 404，首次施引请求后触发整案停止；未重试。"
+      }
+    },
+    "frozen": {
+      "recent": 60
+    },
+    "eligible": 262,
+    "status": "stopped",
+    "reason": "CaseStopped: Failure rate >40%: HTTP Error 404: ",
+    "stats": {
+      "requests": 2,
+      "failures": 1
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null
+      }
+    },
+    "unattempted_historical_candidates": 261
+  },
+  {
+    "case": "07",
+    "truncated": {},
+    "unavailable": {
+      "1544868": {
+        "citations_unavailable": true,
+        "reason": "HTTP 404，首次施引请求后触发整案停止；未重试。"
+      }
+    },
+    "frozen": {
+      "recent": 60
+    },
+    "eligible": 936,
+    "status": "stopped",
+    "reason": "CaseStopped: Failure rate >40%: HTTP Error 404: ",
+    "stats": {
+      "requests": 2,
+      "failures": 1
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null
+      }
+    },
+    "unattempted_historical_candidates": 935
+  },
+  {
+    "case": "08",
+    "truncated": {},
+    "unavailable": {
+      "4317881": {
+        "citations_unavailable": true,
+        "reason": "HTTP 404，首次施引请求后触发整案停止；未重试。"
+      }
+    },
+    "frozen": {
+      "recent": 60
+    },
+    "eligible": 159,
+    "status": "stopped",
+    "reason": "CaseStopped: Failure rate >40%: HTTP Error 404: ",
+    "stats": {
+      "requests": 2,
+      "failures": 1
+    },
+    "mode_audit": {
+      "recent": {
+        "size": 60,
+        "verified_distinct_title_edges_lower_bound": 8,
+        "minimum_distinct_edges": 8,
+        "corpus_informative": true,
+        "answer_mechanism_present": null
+      }
+    },
+    "unattempted_historical_candidates": 158
+  }
+]

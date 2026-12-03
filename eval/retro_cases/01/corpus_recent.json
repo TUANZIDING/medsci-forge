@@ -1,0 +1,43 @@
+{
+  "query": "(TITLE_ABS:\"clear cell renal cell carcinoma\" AND (TITLE_ABS:\"renal carcinoma cells\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2020-09-25]",
+  "query_sha256": "624418ab1b288a25f7ff4a364dce47a3394e93bdcd8cd7e2a7495d23897cedd4",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:55:03.582144+00:00",
+  "cutoff": "2020-09-25",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "35117707",
+      "firstPublicationDate": "2020-05-01"
+    },
+    {
+      "pmid": "31545453",
+      "firstPublicationDate": "2019-09-10"
+    },
+    {
+      "pmid": "31364727",
+      "firstPublicationDate": "2019-07-26"
+    },
+    {
+      "pmid": "27141211",
+      "firstPublicationDate": "2016-04-18"
+    },
+    {
+      "pmid": "24999987",
+      "firstPublicationDate": "2014-07-07"
+    },
+    {
+      "pmid": "24767701",
+      "firstPublicationDate": "2014-04-26"
+    },
+    {
+      "pmid": "24959218",
+      "firstPublicationDate": "2014-04-22"
+    },
+    {
+      "pmid": "20673333",
+      "firstPublicationDate": "2010-07-30"
+    }
+  ]
+}

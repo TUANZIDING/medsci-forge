@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"chronic obstructive pulmonary disease\" AND (TITLE_ABS:\"airway epithelial cells\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2022-10-04]",
+  "query_sha256": "b7a257c3de6de331a6030febf7a0a6bb3d37b7beb4067ccc56ef690a749012f2",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:54:51.696418+00:00",
+  "cutoff": "2022-10-04",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "36148455",
+      "firstPublicationDate": "2022-09-06"
+    },
+    {
+      "pmid": "36139757",
+      "firstPublicationDate": "2022-08-28"
+    },
+    {
+      "pmid": "35999544",
+      "firstPublicationDate": "2022-08-23"
+    },
+    {
+      "pmid": "36045672",
+      "firstPublicationDate": "2022-08-15"
+    },
+    {
+      "pmid": "35763349",
+      "firstPublicationDate": "2022-08-08"
+    },
+    {
+      "pmid": "35774797",
+      "firstPublicationDate": "2022-06-14"
+    },
+    {
+      "pmid": "35672461",
+      "firstPublicationDate": "2022-06-07"
+    },
+    {
+      "pmid": "35678098",
+      "firstPublicationDate": "2022-06-01"
+    },
+    {
+      "pmid": "35624737",
+      "firstPublicationDate": "2022-04-28"
+    },
+    {
+      "pmid": "35651727",
+      "firstPublicationDate": "2022-04-25"
+    },
+    {
+      "pmid": "34982656",
+      "firstPublicationDate": "2022-04-01"
+    },
+    {
+      "pmid": "35344036",
+      "firstPublicationDate": "2022-03-28"
+    },
+    {
+      "pmid": "35453536",
+      "firstPublicationDate": "2022-03-28"
+    },
+    {
+      "pmid": "35322233",
+      "firstPublicationDate": "2022-03-23"
+    },
+    {
+      "pmid": "35159335",
+      "firstPublicationDate": "2022-02-02"
+    },
+    {
+      "pmid": "35085362",
+      "firstPublicationDate": "2022-01-27"
+    },
+    {
+      "pmid": "35163010",
+      "firstPublicationDate": "2022-01-19"
+    },
+    {
+      "pmid": "35002766",
+      "firstPublicationDate": "2021-12-24"
+    },
+    {
+      "pmid": "34917923",
+      "firstPublicationDate": "2021-12-08"
+    },
+    {
+      "pmid": "34742261",
+      "firstPublicationDate": "2021-11-06"
+    },
+    {
+      "pmid": "34181859",
+      "firstPublicationDate": "2021-11-01"
+    },
+    {
+      "pmid": "34704847",
+      "firstPublicationDate": "2021-10-27"
+    },
+    {
+      "pmid": "34765643",
+      "firstPublicationDate": "2021-10-26"
+    },
+    {
+      "pmid": "34707493",
+      "firstPublicationDate": "2021-10-11"
+    },
+    {
+      "pmid": "34511895",
+      "firstPublicationDate": "2021-09-02"
+    },
+    {
+      "pmid": "35116702",
+      "firstPublicationDate": "2021-09-01"
+    },
+    {
+      "pmid": "34299265",
+      "firstPublicationDate": "2021-07-16"
+    },
+    {
+      "pmid": "34177583",
+      "firstPublicationDate": "2021-06-11"
+    },
+    {
+      "pmid": "34163376",
+      "firstPublicationDate": "2021-06-07"
+    },
+    {
+      "pmid": "33705757",
+      "firstPublicationDate": "2021-03-09"
+    },
+    {
+      "pmid": "33622325",
+      "firstPublicationDate": "2021-02-23"
+    },
+    {
+      "pmid": "33507882",
+      "firstPublicationDate": "2021-02-22"
+    },
+    {
+      "pmid": "33670292",
+      "firstPublicationDate": "2021-02-11"
+    },
+    {
+      "pmid": "33708850",
+      "firstPublicationDate": "2021-02-01"
+    },
+    {
+      "pmid": "33411748",
+      "firstPublicationDate": "2021-01-07"
+    },
+    {
+      "pmid": "33425965",
+      "firstPublicationDate": "2020-12-04"
+    },
+    {
+      "pmid": "33120985",
+      "firstPublicationDate": "2020-10-27"
+    },
+    {
+      "pmid": "32948202",
+      "firstPublicationDate": "2020-09-18"
+    },
+    {
+      "pmid": "32971362",
+      "firstPublicationDate": "2020-09-14"
+    },
+    {
+      "pmid": "33005288",
+      "firstPublicationDate": "2020-09-11"
+    },
+    {
+      "pmid": "32637364",
+      "firstPublicationDate": "2020-06-19"
+    },
+    {
+      "pmid": "32437367",
+      "firstPublicationDate": "2020-05-21"
+    },
+    {
+      "pmid": "32499788",
+      "firstPublicationDate": "2020-05-15"
+    },
+    {
+      "pmid": "32369442",
+      "firstPublicationDate": "2020-05-05"
+    },
+    {
+      "pmid": "32368126",
+      "firstPublicationDate": "2020-04-16"
+    },
+    {
+      "pmid": "32319532",
+      "firstPublicationDate": "2020-04-07"
+    },
+    {
+      "pmid": "32232015",
+      "firstPublicationDate": "2020-03-13"
+    },
+    {
+      "pmid": "32120846",
+      "firstPublicationDate": "2020-02-27"
+    },
+    {
+      "pmid": "32084204",
+      "firstPublicationDate": "2020-02-21"
+    },
+    {
+      "pmid": "32140039",
+      "firstPublicationDate": "2020-02-20"
+    },
+    {
+      "pmid": "33526116",
+      "firstPublicationDate": "2020-01-31"
+    },
+    {
+      "pmid": "32021140",
+      "firstPublicationDate": "2020-01-06"
+    },
+    {
+      "pmid": "31534438",
+      "firstPublicationDate": "2019-08-25"
+    },
+    {
+      "pmid": "31481850",
+      "firstPublicationDate": "2019-08-01"
+    },
+    {
+      "pmid": "31885483",
+      "firstPublicationDate": "2019-07-25"
+    },
+    {
+      "pmid": "31371937",
+      "firstPublicationDate": "2019-07-10"
+    },
+    {
+      "pmid": "31453262",
+      "firstPublicationDate": "2019-06-03"
+    },
+    {
+      "pmid": "31140741",
+      "firstPublicationDate": "2019-05-29"
+    },
+    {
+      "pmid": "31060565",
+      "firstPublicationDate": "2019-05-06"
+    },
+    {
+      "pmid": "30877402",
+      "firstPublicationDate": "2019-03-15"
+    }
+  ]
+}

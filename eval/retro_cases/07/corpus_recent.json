@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"mouse embryonic fibroblasts\" AND (TITLE_ABS:\"fibroblasts\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2019-03-17]",
+  "query_sha256": "019e545b62f66e72ca87bd9def0aac7fe17cc0835f79c393226791b6eedf0f31",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:54:57.987097+00:00",
+  "cutoff": "2019-03-17",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "30867432",
+      "firstPublicationDate": "2019-03-13"
+    },
+    {
+      "pmid": "30896791",
+      "firstPublicationDate": "2019-03-13"
+    },
+    {
+      "pmid": "30862029",
+      "firstPublicationDate": "2019-03-11"
+    },
+    {
+      "pmid": "30842654",
+      "firstPublicationDate": "2019-03-06"
+    },
+    {
+      "pmid": "30841524",
+      "firstPublicationDate": "2019-03-05"
+    },
+    {
+      "pmid": "30873154",
+      "firstPublicationDate": "2019-02-26"
+    },
+    {
+      "pmid": "30787297",
+      "firstPublicationDate": "2019-02-20"
+    },
+    {
+      "pmid": "30825292",
+      "firstPublicationDate": "2019-02-20"
+    },
+    {
+      "pmid": "30718533",
+      "firstPublicationDate": "2019-02-04"
+    },
+    {
+      "pmid": "30697918",
+      "firstPublicationDate": "2019-01-29"
+    },
+    {
+      "pmid": "30692537",
+      "firstPublicationDate": "2019-01-28"
+    },
+    {
+      "pmid": "30674743",
+      "firstPublicationDate": "2019-01-22"
+    },
+    {
+      "pmid": "30630525",
+      "firstPublicationDate": "2019-01-10"
+    },
+    {
+      "pmid": "30634633",
+      "firstPublicationDate": "2019-01-10"
+    },
+    {
+      "pmid": "30620762",
+      "firstPublicationDate": "2019-01-08"
+    },
+    {
+      "pmid": "30622053",
+      "firstPublicationDate": "2019-01-08"
+    },
+    {
+      "pmid": "30615684",
+      "firstPublicationDate": "2019-01-07"
+    },
+    {
+      "pmid": "30609810",
+      "firstPublicationDate": "2019-01-03"
+    },
+    {
+      "pmid": "30622699",
+      "firstPublicationDate": "2019-01-03"
+    },
+    {
+      "pmid": "30462294",
+      "firstPublicationDate": "2019-01-01"
+    },
+    {
+      "pmid": "31448074",
+      "firstPublicationDate": "2019-01-01"
+    },
+    {
+      "pmid": "30675169",
+      "firstPublicationDate": "2018-12-25"
+    },
+    {
+      "pmid": "30538222",
+      "firstPublicationDate": "2018-12-11"
+    },
+    {
+      "pmid": "30531964",
+      "firstPublicationDate": "2018-12-07"
+    },
+    {
+      "pmid": "30532006",
+      "firstPublicationDate": "2018-12-07"
+    },
+    {
+      "pmid": "30516433",
+      "firstPublicationDate": "2018-12-05"
+    },
+    {
+      "pmid": "30563079",
+      "firstPublicationDate": "2018-12-05"
+    },
+    {
+      "pmid": "30564244",
+      "firstPublicationDate": "2018-12-04"
+    },
+    {
+      "pmid": "29338454",
+      "firstPublicationDate": "2018-12-01"
+    },
+    {
+      "pmid": "29877148",
+      "firstPublicationDate": "2018-12-01"
+    },
+    {
+      "pmid": "30239724",
+      "firstPublicationDate": "2018-12-01"
+    },
+    {
+      "pmid": "30224521",
+      "firstPublicationDate": "2018-11-28"
+    },
+    {
+      "pmid": "30382595",
+      "firstPublicationDate": "2018-11-28"
+    },
+    {
+      "pmid": "30486512",
+      "firstPublicationDate": "2018-11-28"
+    },
+    {
+      "pmid": "30463279",
+      "firstPublicationDate": "2018-11-20"
+    },
+    {
+      "pmid": "30453526",
+      "firstPublicationDate": "2018-11-16"
+    },
+    {
+      "pmid": "30425305",
+      "firstPublicationDate": "2018-11-13"
+    },
+    {
+      "pmid": "30400219",
+      "firstPublicationDate": "2018-11-02"
+    },
+    {
+      "pmid": "30443291",
+      "firstPublicationDate": "2018-10-16"
+    },
+    {
+      "pmid": "30323259",
+      "firstPublicationDate": "2018-10-15"
+    },
+    {
+      "pmid": "30307949",
+      "firstPublicationDate": "2018-10-11"
+    },
+    {
+      "pmid": "30343189",
+      "firstPublicationDate": "2018-10-06"
+    },
+    {
+      "pmid": "30410671",
+      "firstPublicationDate": "2018-10-05"
+    },
+    {
+      "pmid": "30286793",
+      "firstPublicationDate": "2018-10-04"
+    },
+    {
+      "pmid": "30282919",
+      "firstPublicationDate": "2018-10-03"
+    },
+    {
+      "pmid": "30285764",
+      "firstPublicationDate": "2018-10-01"
+    },
+    {
+      "pmid": "30304688",
+      "firstPublicationDate": "2018-10-01"
+    },
+    {
+      "pmid": "30269953",
+      "firstPublicationDate": "2018-09-27"
+    },
+    {
+      "pmid": "30327781",
+      "firstPublicationDate": "2018-09-20"
+    },
+    {
+      "pmid": "30231063",
+      "firstPublicationDate": "2018-09-19"
+    },
+    {
+      "pmid": "30283778",
+      "firstPublicationDate": "2018-09-19"
+    },
+    {
+      "pmid": "30316806",
+      "firstPublicationDate": "2018-09-19"
+    },
+    {
+      "pmid": "29959867",
+      "firstPublicationDate": "2018-09-17"
+    },
+    {
+      "pmid": "30223548",
+      "firstPublicationDate": "2018-09-15"
+    },
+    {
+      "pmid": "30190546",
+      "firstPublicationDate": "2018-09-06"
+    },
+    {
+      "pmid": "30180904",
+      "firstPublicationDate": "2018-09-04"
+    },
+    {
+      "pmid": "30222592",
+      "firstPublicationDate": "2018-09-01"
+    },
+    {
+      "pmid": "30232008",
+      "firstPublicationDate": "2018-09-01"
+    },
+    {
+      "pmid": "30166528",
+      "firstPublicationDate": "2018-08-30"
+    },
+    {
+      "pmid": "30226571",
+      "firstPublicationDate": "2018-08-30"
+    }
+  ]
+}

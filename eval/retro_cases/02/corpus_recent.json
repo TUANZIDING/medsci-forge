@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"breast cancer\" AND (TITLE_ABS:\"breast cancer cells\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2021-11-30]",
+  "query_sha256": "a1589cc19b774d68f0e9ba5f02015e9394a9e8e4b0ea9088eb441d9fb15c2702",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:58:59.641399+00:00",
+  "cutoff": "2021-11-30",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "34884765",
+      "firstPublicationDate": "2021-11-30"
+    },
+    {
+      "pmid": "34885152",
+      "firstPublicationDate": "2021-11-30"
+    },
+    {
+      "pmid": "34843457",
+      "firstPublicationDate": "2021-11-29"
+    },
+    {
+      "pmid": "34845197",
+      "firstPublicationDate": "2021-11-29"
+    },
+    {
+      "pmid": "34884742",
+      "firstPublicationDate": "2021-11-29"
+    },
+    {
+      "pmid": "34912211",
+      "firstPublicationDate": "2021-11-29"
+    },
+    {
+      "pmid": "35341082",
+      "firstPublicationDate": "2021-11-29"
+    },
+    {
+      "pmid": "34838003",
+      "firstPublicationDate": "2021-11-27"
+    },
+    {
+      "pmid": "34838007",
+      "firstPublicationDate": "2021-11-27"
+    },
+    {
+      "pmid": "34839359",
+      "firstPublicationDate": "2021-11-27"
+    },
+    {
+      "pmid": "34873418",
+      "firstPublicationDate": "2021-11-27"
+    },
+    {
+      "pmid": "34868543",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34884588",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34884609",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34901511",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34917897",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34947829",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34959629",
+      "firstPublicationDate": "2021-11-26"
+    },
+    {
+      "pmid": "34900939",
+      "firstPublicationDate": "2021-11-25"
+    },
+    {
+      "pmid": "34942984",
+      "firstPublicationDate": "2021-11-25"
+    },
+    {
+      "pmid": "34885688",
+      "firstPublicationDate": "2021-11-24"
+    },
+    {
+      "pmid": "34900984",
+      "firstPublicationDate": "2021-11-24"
+    },
+    {
+      "pmid": "34944395",
+      "firstPublicationDate": "2021-11-24"
+    },
+    {
+      "pmid": "34849017",
+      "firstPublicationDate": "2021-11-23"
+    },
+    {
+      "pmid": "34939759",
+      "firstPublicationDate": "2021-11-23"
+    },
+    {
+      "pmid": "34959268",
+      "firstPublicationDate": "2021-11-23"
+    },
+    {
+      "pmid": "34807950",
+      "firstPublicationDate": "2021-11-22"
+    },
+    {
+      "pmid": "34809697",
+      "firstPublicationDate": "2021-11-22"
+    },
+    {
+      "pmid": "34822842",
+      "firstPublicationDate": "2021-11-22"
+    },
+    {
+      "pmid": "34830472",
+      "firstPublicationDate": "2021-11-22"
+    },
+    {
+      "pmid": "34830485",
+      "firstPublicationDate": "2021-11-22"
+    },
+    {
+      "pmid": "34853591",
+      "firstPublicationDate": "2021-11-22"
+    },
+    {
+      "pmid": "34821755",
+      "firstPublicationDate": "2021-11-20"
+    },
+    {
+      "pmid": "34845427",
+      "firstPublicationDate": "2021-11-20"
+    },
+    {
+      "pmid": "34991250",
+      "firstPublicationDate": "2021-11-20"
+    },
+    {
+      "pmid": "34799660",
+      "firstPublicationDate": "2021-11-19"
+    },
+    {
+      "pmid": "34831465",
+      "firstPublicationDate": "2021-11-19"
+    },
+    {
+      "pmid": "34868364",
+      "firstPublicationDate": "2021-11-19"
+    },
+    {
+      "pmid": "34869595",
+      "firstPublicationDate": "2021-11-19"
+    },
+    {
+      "pmid": "34901667",
+      "firstPublicationDate": "2021-11-19"
+    },
+    {
+      "pmid": "34830320",
+      "firstPublicationDate": "2021-11-18"
+    },
+    {
+      "pmid": "34830933",
+      "firstPublicationDate": "2021-11-18"
+    },
+    {
+      "pmid": "34867325",
+      "firstPublicationDate": "2021-11-18"
+    },
+    {
+      "pmid": "34976362",
+      "firstPublicationDate": "2021-11-18"
+    },
+    {
+      "pmid": "36697678",
+      "firstPublicationDate": "2021-11-18"
+    },
+    {
+      "pmid": "34738322",
+      "firstPublicationDate": "2021-11-17"
+    },
+    {
+      "pmid": "34789263",
+      "firstPublicationDate": "2021-11-17"
+    },
+    {
+      "pmid": "34789744",
+      "firstPublicationDate": "2021-11-17"
+    },
+    {
+      "pmid": "33969603",
+      "firstPublicationDate": "2021-11-16"
+    },
+    {
+      "pmid": "34783649",
+      "firstPublicationDate": "2021-11-16"
+    },
+    {
+      "pmid": "34815689",
+      "firstPublicationDate": "2021-11-16"
+    },
+    {
+      "pmid": "34825004",
+      "firstPublicationDate": "2021-11-16"
+    },
+    {
+      "pmid": "34832109",
+      "firstPublicationDate": "2021-11-16"
+    },
+    {
+      "pmid": "34832817",
+      "firstPublicationDate": "2021-11-16"
+    },
+    {
+      "pmid": "34868954",
+      "firstPublicationDate": "2021-11-15"
+    },
+    {
+      "pmid": "34743414",
+      "firstPublicationDate": "2021-11-14"
+    },
+    {
+      "pmid": "37533517",
+      "firstPublicationDate": "2021-11-14"
+    },
+    {
+      "pmid": "34774047",
+      "firstPublicationDate": "2021-11-13"
+    },
+    {
+      "pmid": "34772908",
+      "firstPublicationDate": "2021-11-12"
+    },
+    {
+      "pmid": "34772991",
+      "firstPublicationDate": "2021-11-12"
+    }
+  ]
+}

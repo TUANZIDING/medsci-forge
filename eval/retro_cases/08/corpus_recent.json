@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"cancer cells\" AND (TITLE_ABS:\"transformed cells\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2018-01-09]",
+  "query_sha256": "ab25572e0f1c8c7b837976bc90e7bd1db85a289745fad54b1cd2234a0cf310ea",
+  "limit": 60,
+  "execution_date": "2026-12-03T16:54:55.731512+00:00",
+  "cutoff": "2018-01-09",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "29423112",
+      "firstPublicationDate": "2017-12-23"
+    },
+    {
+      "pmid": "29464039",
+      "firstPublicationDate": "2017-12-22"
+    },
+    {
+      "pmid": "29259156",
+      "firstPublicationDate": "2017-12-19"
+    },
+    {
+      "pmid": "29123177",
+      "firstPublicationDate": "2017-11-09"
+    },
+    {
+      "pmid": "29156673",
+      "firstPublicationDate": "2017-10-04"
+    },
+    {
+      "pmid": "28955235",
+      "firstPublicationDate": "2017-09-12"
+    },
+    {
+      "pmid": "28855512",
+      "firstPublicationDate": "2017-08-30"
+    },
+    {
+      "pmid": "28928876",
+      "firstPublicationDate": "2017-08-24"
+    },
+    {
+      "pmid": "28827632",
+      "firstPublicationDate": "2017-08-21"
+    },
+    {
+      "pmid": "28811348",
+      "firstPublicationDate": "2017-08-15"
+    },
+    {
+      "pmid": "28785242",
+      "firstPublicationDate": "2017-07-21"
+    },
+    {
+      "pmid": "28632995",
+      "firstPublicationDate": "2017-07-01"
+    },
+    {
+      "pmid": "30023680",
+      "firstPublicationDate": "2017-06-22"
+    },
+    {
+      "pmid": "28970938",
+      "firstPublicationDate": "2017-05-26"
+    },
+    {
+      "pmid": "28476162",
+      "firstPublicationDate": "2017-05-05"
+    },
+    {
+      "pmid": "28467408",
+      "firstPublicationDate": "2017-05-03"
+    },
+    {
+      "pmid": "28427184",
+      "firstPublicationDate": "2017-05-01"
+    },
+    {
+      "pmid": "28151485",
+      "firstPublicationDate": "2017-02-02"
+    },
+    {
+      "pmid": "28002804",
+      "firstPublicationDate": "2017-01-01"
+    },
+    {
+      "pmid": "28028542",
+      "firstPublicationDate": "2016-12-23"
+    },
+    {
+      "pmid": "27999356",
+      "firstPublicationDate": "2016-12-18"
+    },
+    {
+      "pmid": "27941872",
+      "firstPublicationDate": "2016-12-12"
+    },
+    {
+      "pmid": "27855221",
+      "firstPublicationDate": "2016-11-17"
+    },
+    {
+      "pmid": "27655692",
+      "firstPublicationDate": "2016-11-01"
+    },
+    {
+      "pmid": "28105095",
+      "firstPublicationDate": "2016-10-19"
+    },
+    {
+      "pmid": "27685888",
+      "firstPublicationDate": "2016-09-29"
+    },
+    {
+      "pmid": "27437771",
+      "firstPublicationDate": "2016-08-01"
+    },
+    {
+      "pmid": "27449290",
+      "firstPublicationDate": "2016-08-01"
+    },
+    {
+      "pmid": "27285761",
+      "firstPublicationDate": "2016-07-01"
+    },
+    {
+      "pmid": "27351226",
+      "firstPublicationDate": "2016-07-01"
+    },
+    {
+      "pmid": "27367652",
+      "firstPublicationDate": "2016-06-28"
+    },
+    {
+      "pmid": "27330862",
+      "firstPublicationDate": "2016-06-07"
+    },
+    {
+      "pmid": "27175592",
+      "firstPublicationDate": "2016-06-01"
+    },
+    {
+      "pmid": "27203744",
+      "firstPublicationDate": "2016-06-01"
+    },
+    {
+      "pmid": "27187079",
+      "firstPublicationDate": "2016-05-17"
+    },
+    {
+      "pmid": "27009858",
+      "firstPublicationDate": "2016-05-01"
+    },
+    {
+      "pmid": "27105489",
+      "firstPublicationDate": "2016-05-01"
+    },
+    {
+      "pmid": "27127172",
+      "firstPublicationDate": "2016-05-01"
+    },
+    {
+      "pmid": "27089238",
+      "firstPublicationDate": "2016-04-18"
+    },
+    {
+      "pmid": "26942565",
+      "firstPublicationDate": "2016-04-01"
+    },
+    {
+      "pmid": "26939887",
+      "firstPublicationDate": "2016-03-02"
+    },
+    {
+      "pmid": "26848526",
+      "firstPublicationDate": "2016-03-01"
+    },
+    {
+      "pmid": "26910887",
+      "firstPublicationDate": "2016-03-01"
+    },
+    {
+      "pmid": "26925584",
+      "firstPublicationDate": "2016-02-29"
+    },
+    {
+      "pmid": "26869992",
+      "firstPublicationDate": "2016-02-02"
+    },
+    {
+      "pmid": "26716650",
+      "firstPublicationDate": "2016-01-01"
+    },
+    {
+      "pmid": "27029528",
+      "firstPublicationDate": "2016-01-01"
+    },
+    {
+      "pmid": "26626154",
+      "firstPublicationDate": "2015-12-02"
+    },
+    {
+      "pmid": "26636543",
+      "firstPublicationDate": "2015-12-01"
+    },
+    {
+      "pmid": "26626150",
+      "firstPublicationDate": "2015-11-30"
+    },
+    {
+      "pmid": "26488294",
+      "firstPublicationDate": "2015-10-21"
+    },
+    {
+      "pmid": "26314956",
+      "firstPublicationDate": "2015-09-01"
+    },
+    {
+      "pmid": "26295846",
+      "firstPublicationDate": "2015-08-21"
+    },
+    {
+      "pmid": "26189182",
+      "firstPublicationDate": "2015-08-01"
+    },
+    {
+      "pmid": "26207916",
+      "firstPublicationDate": "2015-07-24"
+    },
+    {
+      "pmid": "26173492",
+      "firstPublicationDate": "2015-07-16"
+    },
+    {
+      "pmid": "26102349",
+      "firstPublicationDate": "2015-06-23"
+    },
+    {
+      "pmid": "25963125",
+      "firstPublicationDate": "2015-05-11"
+    },
+    {
+      "pmid": "26097885",
+      "firstPublicationDate": "2015-05-02"
+    },
+    {
+      "pmid": "25893378",
+      "firstPublicationDate": "2015-05-01"
+    }
+  ]
+}

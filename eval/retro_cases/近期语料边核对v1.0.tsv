@@ -1,0 +1,64 @@
+case	pmid	subject	relation	object
+01	35117707	tumor-derived exosomes	promote	escape from drug therapy
+01	31364727	RAC2	promotes	clear cell renal carcinoma progression
+01	31545453	miRNA-205-5p	negatively regulates	VEGFA
+01	31545453	miRNA-205-5p	negatively regulates	PI3K/Akt/mTOR signaling
+01	24959218	γ-secretase inhibition	induces	G2/M arrest
+01	24959218	γ-secretase inhibition	induces	apoptosis
+01	20673333	NDRG2	suppresses	A-498 proliferation
+03	35002766	TRPV4	mediates	pyroptosis
+03	33005288	sirtuin 3	inhibits	airway epithelial mitochondrial oxidative stress
+03	31060565	cullin4A	promotes	epithelial-mesenchymal transition
+03	32971362	glutaredoxin deficiency	promotes	TGF-beta pathway activation
+03	32084204	cigarette smoke	downregulates	Nur77
+03	33708850	cathelicidin	induces	epithelial-mesenchymal transition
+03	34511895	RELMβ-induced inflammation	upregulates	IL-8 expression
+03	34511895	RELMβ-induced inflammation	upregulates	IL-1β expression
+04	33603537	fisetin	suppresses	fatty acid oxidation
+04	33603537	fisetin	inhibits	protein kinase R
+04	35012372	glucose-dependent insulinotropic polypeptide	suppresses	TGF-β2
+04	33574984	miR-152	activates	Nrf2
+04	33777675	isorhapontigenin	increases	YAP1 expression
+04	33597877	SGLT1 inhibition	attenuates	apoptosis
+04	33197770	oxidative stress	accelerates	FASTK mRNA degradation
+04	33637715	high glucose	induces	Drp1-mediated mitochondrial fission
+06	25348463	loss of beta2-integrin cytoskeletal linkage	promotes	dendritic cell migratory maturation
+06	26491228	cardiac IGF-1Ea overexpression	reduces	early inflammatory myeloid cell accumulation
+06	26009878	muscle-derived nitric oxide	negatively regulates	M2a macrophage accumulation
+06	26009878	muscle-derived nitric oxide	negatively regulates	aging muscle fibrosis
+06	25938500	CD38	promotes	intestinal inflammation
+06	25939769	CSF1 receptor inhibition	improves	antitumor efficacy of BRAF inhibition
+06	25982370	6-thioguanine-loaded polymeric micelles	deplete	myeloid-derived suppressor cells
+06	25352637	noncanonical Wnt signaling	promotes	adipose tissue inflammation
+07	30232008	PICH loss	activates	p53
+07	30232008	PICH loss	increases	chromosomal instability
+07	30425305	calpain-10	proteolyzes	microtubule-associated protein 1B
+07	30323259	TRIM25	promotes	proteasomal degradation of PPARγ
+07	30269953	disruption of OCT4 ubiquitination	increases	OCT4 protein stability
+07	30516433	cyclin C	stimulates	Drp1 GTP affinity
+07	30343189	GPRC5B	mediates	sphingomyelin synthase 2 phosphorylation
+07	30190546	premature Cdk1 activation	induces	mitotic events in S phase
+08	27175592	VentX	induces	p53-independent apoptosis
+08	27009858	p53	activates	anaphase-promoting complex
+08	29423112	ophiopogonin B	downregulates	cellular FLICE-like inhibitory protein
+08	26939887	APC/CCdh1 activation	inhibits	new origin firing
+08	27449290	KRASG12 mutant	induces	release of WSTF/NRG3 complex
+08	27285761	Wnt/β-catenin	transactivates	microRNA-150
+08	27285761	microRNA-150	suppresses	CREB signaling
+08	26848526	oncogenic K-ras	upregulates	HDAC6
+02	34884742	EGFR transgene	promotes	MCF7 spheroid formation
+02	34845197	decreased PRC2 activity	promotes	basal-like breast cancer cell survival under cytotoxic treatment
+02	34853591	circ-DONSON knockdown	inhibits	breast cancer cell proliferation
+02	34853591	circ-DONSON knockdown	inhibits	breast cancer cell radioresistance
+02	34868364	miR-320b	negatively regulates	RBM38
+02	34868364	RBM38	enhances	Adriamycin resistance
+02	34900984	ADAMTS9-AS1	sequesters	miR-301b-3p
+02	34917897	olfactory receptor 5B21	promotes	breast cancer metastasis
+05	35399723	lncRNA HCP5	enhances	cervical cancer cell proliferation
+05	35300689	macrophage-derived IL-6	enriches	breast cancer stem cell population
+05	35372075	systemic PTEN deficiency	accelerates	breast cancer metastasis
+05	35328718	p62	promotes	mitochondrial localization of p53
+05	35302851	ARAF	suppresses	ERBB3 expression
+05	35355828	hnRNPC	stabilizes	IQGAP3
+05	35340241	circNR3C1	inactivates	AKT/mTOR signaling
+05	35243817	epigallocatechin gallate	suppresses	de novo lipogenesis

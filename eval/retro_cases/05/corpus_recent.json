@@ -1,0 +1,251 @@
+{
+  "query": "(TITLE_ABS:\"cancer\" AND (TITLE_ABS:\"cancer cells\")) AND SRC:MED AND OPEN_ACCESS:Y AND PUB_TYPE:\"journal article\" AND NOT (PUB_TYPE:review OR PUB_TYPE:editorial OR PUB_TYPE:comment OR PUB_TYPE:letter) AND FIRST_PDATE:[1000-01-01 TO 2022-03-21]",
+  "query_sha256": "ba2044c2a6f3035f0cefd45ca728af6a2306b87baa97d7227b1320e766aafca4",
+  "limit": 60,
+  "execution_date": "2026-12-03T17:26:38.063072+00:00",
+  "cutoff": "2022-03-21",
+  "mode": "recent",
+  "sort_key": "firstPublicationDate DESC, numeric PMID ASC",
+  "records": [
+    {
+      "pmid": "35312368",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35323710",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35325837",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35328831",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35335367",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35337178",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35342535",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35371622",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35382336",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35386201",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35387130",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35387352",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35392596",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35399718",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35399723",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35399736",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35401805",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35401832",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35414766",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35414793",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35430547",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35582416",
+      "firstPublicationDate": "2022-03-21"
+    },
+    {
+      "pmid": "35276027",
+      "firstPublicationDate": "2022-03-20"
+    },
+    {
+      "pmid": "35326241",
+      "firstPublicationDate": "2022-03-20"
+    },
+    {
+      "pmid": "35326879",
+      "firstPublicationDate": "2022-03-20"
+    },
+    {
+      "pmid": "35328779",
+      "firstPublicationDate": "2022-03-20"
+    },
+    {
+      "pmid": "35355828",
+      "firstPublicationDate": "2022-03-20"
+    },
+    {
+      "pmid": "35305591",
+      "firstPublicationDate": "2022-03-19"
+    },
+    {
+      "pmid": "35305635",
+      "firstPublicationDate": "2022-03-19"
+    },
+    {
+      "pmid": "35326237",
+      "firstPublicationDate": "2022-03-19"
+    },
+    {
+      "pmid": "35342302",
+      "firstPublicationDate": "2022-03-19"
+    },
+    {
+      "pmid": "35342326",
+      "firstPublicationDate": "2022-03-19"
+    },
+    {
+      "pmid": "35345650",
+      "firstPublicationDate": "2022-03-19"
+    },
+    {
+      "pmid": "35302839",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35302840",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35302851",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35302852",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35303200",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35303882",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35304487",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35304514",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35304550",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35316673",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35326706",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35328699",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35328718",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35328734",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35334941",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35336040",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35340201",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35340241",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35342401",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35369073",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35370699",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35372075",
+      "firstPublicationDate": "2022-03-18"
+    },
+    {
+      "pmid": "35243817",
+      "firstPublicationDate": "2022-03-17"
+    },
+    {
+      "pmid": "35298675",
+      "firstPublicationDate": "2022-03-17"
+    },
+    {
+      "pmid": "35300689",
+      "firstPublicationDate": "2022-03-17"
+    },
+    {
+      "pmid": "35301432",
+      "firstPublicationDate": "2022-03-17"
+    },
+    {
+      "pmid": "35301819",
+      "firstPublicationDate": "2022-03-17"
+    }
+  ]
+}
