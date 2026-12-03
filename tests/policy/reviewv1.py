@@ -161,5 +161,7 @@ def test_mediation_includes_excluded_legacy_claim():
 
     view = ClaimView()
     view.excluded["CLM-legacy"] = "legacy_unclassified"
+    view.append(claim("Q", "Z", id="CLM-other"))
+    view.excluded["CLM-other"] = "source_unresolved"
     result = mediation("A", "M", "Y", Context(**CONTEXT), view, ContextRules())
     assert result["excluded"] == {"CLM-legacy": "legacy_unclassified"}

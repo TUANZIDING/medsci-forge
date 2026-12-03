@@ -130,7 +130,8 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
     roles = {"A_to_M": [], "M_to_Y": [], "rescue": [], "A_to_Y": []}
     differences = {}
     negatives = []
-    excluded = dict(getattr(claims, "excluded", {}))
+    excluded = {cid: reason for cid, reason in getattr(claims, "excluded", {}).items()
+                if reason == "legacy_unclassified"}
     for c in claims:
         pair = (c.intervened_or_observed, c.readout)
         if not ({*pair, c.upstream} & {a, m, y}):
