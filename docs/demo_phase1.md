@@ -7,6 +7,15 @@
 ```json
 {
   "grade": "parallel_readouts_only",
+  "ignored_events": {},
+  "provisional_reasons": {
+    "CLM-AM": [
+      "declared_passage"
+    ],
+    "CLM-AY": [
+      "declared_passage"
+    ]
+  },
   "missing": [
     "M_to_Y",
     "rescue"
@@ -46,6 +55,18 @@
 ```json
 {
   "grade": "partial_mediation_evidence",
+  "ignored_events": {},
+  "provisional_reasons": {
+    "CLM-AM": [
+      "declared_passage"
+    ],
+    "CLM-AY": [
+      "declared_passage"
+    ],
+    "CLM-MY": [
+      "declared_passage"
+    ]
+  },
   "missing": [
     "rescue"
   ],
@@ -89,6 +110,18 @@
 ```json
 {
   "grade": "context_mismatch",
+  "ignored_events": {},
+  "provisional_reasons": {
+    "CLM-AM": [
+      "declared_passage"
+    ],
+    "CLM-AY": [
+      "declared_passage"
+    ],
+    "CLM-MY": [
+      "declared_passage"
+    ]
+  },
   "missing": [
     "rescue"
   ],
@@ -141,6 +174,21 @@
 ```json
 {
   "grade": "mediation_supported",
+  "ignored_events": {},
+  "provisional_reasons": {
+    "CLM-AM": [
+      "declared_passage"
+    ],
+    "CLM-AY": [
+      "declared_passage"
+    ],
+    "CLM-MY": [
+      "declared_passage"
+    ],
+    "CLM-rescue": [
+      "declared_passage"
+    ]
+  },
   "missing": [],
   "excluded": {
     "CLM-foreign": "context_mismatch:species"
@@ -201,6 +249,15 @@
     "CLM-opposite"
   ],
   "excluded": {},
+  "ignored_events": {},
+  "provisional_reasons": {
+    "CLM-MY": [
+      "declared_passage"
+    ],
+    "CLM-opposite": [
+      "declared_passage"
+    ]
+  },
   "provisional": true,
   "unverified_sources": [
     "SRC-afdba94badcc",
@@ -227,6 +284,24 @@
 ```json
 {
   "grade": "contested",
+  "ignored_events": {},
+  "provisional_reasons": {
+    "CLM-AM": [
+      "declared_passage"
+    ],
+    "CLM-AY": [
+      "declared_passage"
+    ],
+    "CLM-MY": [
+      "declared_passage"
+    ],
+    "CLM-opposite": [
+      "declared_passage"
+    ],
+    "CLM-rescue": [
+      "declared_passage"
+    ]
+  },
   "missing": [],
   "excluded": {
     "CLM-foreign": "context_mismatch:species"

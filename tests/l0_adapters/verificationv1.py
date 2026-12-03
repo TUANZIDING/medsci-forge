@@ -35,6 +35,7 @@ def test_located_passage():
     # Reuse donor's synthetic DOI. The text below is explicitly fictional.
     xml = f"<article><front><article-meta><article-id pub-id-type='doi'>{DOI}</article-id></article-meta></front><body><sec><title>Results</title><p>Fictional fixture.</p></sec></body></article>".encode()
     source = read_jats(xml, [DOI])
+    assert source.passages[0].origin == "extracted"
     assert source.passages[0].locator == "Results, ¶1"
     assert source.passages[0].excerpt == "Fictional fixture."
     assert source.exists == "unverified"

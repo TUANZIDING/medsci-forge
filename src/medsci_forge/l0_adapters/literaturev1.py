@@ -117,6 +117,7 @@ def read_jats(data, identifiers):
         raise ValueError("article identifiers differ")
     sid = "SRC-" + uuid4().hex
     parents = {child: node for node in root.iter() for child in node}
+    original = " ".join("".join(root.itertext()).split())
     passages = []
     for n, paragraph in enumerate(root.findall("./body//p"), 1):
         node = paragraph
@@ -129,7 +130,9 @@ def read_jats(data, identifiers):
             continue
         excerpt = " ".join("".join(paragraph.itertext()).split())
         if excerpt:
-            passages.append(Passage(source=sid, locator=" / ".join(reversed(titles)) + f", ¶{n}",
+            if excerpt not in original:
+                raise ValueError("excerpt missing from normalized article")
+            passages.append(Passage(origin="extracted", source=sid, locator=" / ".join(reversed(titles)) + f", ¶{n}",
                                     excerpt=excerpt, access="fulltext"))
     kind = sorted(common)[0]
     return Source(id=sid, kind=kind, identifier=known[kind], acquired_at=datetime.now(UTC),

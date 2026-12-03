@@ -34,6 +34,7 @@ class EvidenceStatus(Contract):
 
 
 class Passage(Contract):
+    origin: Literal["extracted", "declared"] = "declared"
     source: SourceID
     locator: Text
     excerpt: Text
@@ -126,15 +127,41 @@ class Receipt(Contract):
     def matches(self, artifact: str, content: bytes) -> bool:
         return self.artifact == artifact and digest(content) == self.content_hash
 
+class EventReview(SupportReview):
+    # Incomplete reversal attempts are retained for audit.
+    reason: str
+
+
 class EvidenceStatusEvent(Contract):
+    supersedes: Annotated[str, Field(pattern=r"^EVT-[A-Za-z0-9]+$")] | None = None
     id: Annotated[str, Field(pattern=r"^EVT-[A-Za-z0-9]+$")]
     claim: ClaimID
     layer: Literal["exists", "supports", "method_checked", "editorial"]
     value: Text
-    review: SupportReview
+    review: EventReview
     at: AwareDatetime
 
     @model_validator(mode="after")
     def check_value(self) -> Self:
+        if not self.review.reason and not (self.layer == "editorial" and self.value != "retracted"):
+            raise ValueError("status review requires a reason")
         EvidenceStatus.model_validate({self.layer: self.value})
+        return self
+
+
+class SourceStatusEvent(Contract):
+    id: Annotated[str, Field(pattern=r"^SEV-[A-Za-z0-9]+$")]
+    source: SourceID
+    layer: Literal["exists", "passages_verified"]
+    value: Literal["unverified", "resolved", "unresolved", "verified", "failed"]
+    review: SupportReview
+    at: AwareDatetime
+    missing_passages: tuple[Passage, ...] = ()
+
+    @model_validator(mode="after")
+    def validate_layer(self) -> Self:
+        allowed = {"exists": {"unverified", "resolved", "unresolved"},
+                   "passages_verified": {"verified", "failed"}}
+        if self.value not in allowed[self.layer] or bool(self.missing_passages) != (self.value == "failed"):
+            raise ValueError("invalid source status for layer")
         return self

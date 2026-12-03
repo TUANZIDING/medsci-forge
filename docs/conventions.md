@@ -20,3 +20,11 @@
 物种始终参与背景比较。登记 Claim 时逐条校对 Source 已登记的片段（含来源、位置、文本和访问类型）。Phase-1 历史材料可回看；缺来源登记或缺回复结局的旧观察不充当肯定证据。证据类型缺失的旧记录不自动重分类。纯函数可用于规则演算；对真实账本的结论应从同一只读快照载入 Claim、来源和状态事件。claim status-event FILE 追加 EVT 编号事件，同层按事件时间更新视图，时间相同按追加顺序。原始 Claim 哈希保持可复核。
 
 边评估可返回 asserted_only（二手）、associated（相关）、perturbation_supported（单向）、bidirectionally_supported（双向）、direct（直接）、direct_unsigned（直接但不能确定极性）、contested（正反并存）、contradicted（只有反证）和 insufficient_evidence（不足）。中介另有 parallel_readouts_only、partial_mediation_evidence、mediation_supported、context_mismatch、direction_inconsistent。报告列出反证和排除理由；unverified_sources 标出已采用但尚待核验的来源。符号乘积不一致作为当前规则下的方向警示；复杂背景中的多路径效应仍须科学复核。
+
+### 事件投影与原文出处（2a-2）
+
+读取账本时，状态事件按带时区的事件时间排序，同一时刻按入账次序处理。每个来源的存在性和片段核对各自投影，原件哈希始终可复核。正文中的 EVT、SEV 引用必须已登记。
+
+撤稿生效后，解除须由人工审阅事件给出理由，并在 supersedes 中指向该论断当前生效的撤稿事件。错误对象或错误层的引用在写入时拒绝。针对其他有效历史事件、自动审阅或空理由的解除尝试留存，其编号出现在 ignored_events。人工身份来自录入的审阅声明。
+
+来源登记中的旧片段及手工片段按 declared 处理。JATS 导入从原文字节提取段落并标记 extracted。source verify-passages 先校验原始字节的 SHA-256，然后在 UTF-8 文本内合并空白并逐字匹配摘录。任一缺失片段均在核查事件中以完整片段和定位留存；仅引用该片段的相关论断受此失败影响。来源存在性与摘录出处独立；即使来源已解析，全部摘录尚待核对时仍标记 provisional 和 declared_passage。片段相符只证明文本出现，论断的内容支持仍由独立审阅决定。

@@ -2,13 +2,15 @@
 import json
 import re
 import sqlite3
+from datetime import UTC, datetime
+from uuid import uuid4
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import Claim, Contract, Source, EvidenceStatusEvent, digest
+from . import Claim, Contract, Source, EvidenceStatusEvent, SourceStatusEvent, Passage, digest
 
-INTERNAL = re.compile(r"(?<![A-Za-z0-9])(?:SRC|CLM|EDGE|HYP)-[A-Za-z0-9]+")
+INTERNAL = re.compile(r"(?<![A-Za-z0-9])(?:SRC|CLM|EDGE|HYP|EVT|SEV)-[A-Za-z0-9]+")
 PMID = re.compile(r"(?:PMID\s*[:：#]?\s*|pubmed\.ncbi\.nlm\.nih\.gov/)([0-9]+)", re.I)
 DOI = re.compile(r"10\.[0-9]{4,9}/[A-Za-z0-9!#$%&'*+./:;=?@_~()<>-]+", re.I)
 
@@ -36,6 +38,8 @@ def strings(value):
 
 
 class ProjectedClaim(Claim):
+    ignored_events: dict[str, str] = {}
+    provisional_reasons: tuple[str, ...] = ()
     exclusion_reason: str | None = None
     unverified_sources: tuple[str, ...] = ()
 
@@ -91,10 +95,39 @@ class Ledger:
             return self._check(text, db)
 
     def append(self, record: Contract):
+        if isinstance(record, Source) and any(p.origin == "extracted" for p in record.passages):
+            raise ValueError("extracted passages require original article bytes")
+        if isinstance(record, SourceStatusEvent) and record.layer == "passages_verified":
+            raise ValueError("passage verification requires original bytes")
+        self._append(record)
+
+    def import_jats(self, data, identifiers):
+        from medsci_forge.l0_adapters.literaturev1 import read_jats
+        source = read_jats(data, identifiers)
+        self._append(source)
+        return source
+
+    def verify_passages(self, sid, data):
+        src = Source.model_validate(self.show(sid)["record"])
+        if digest(data) != src.content_hash:
+            raise ValueError("content hash mismatch")
+        original = " ".join(data.decode("utf-8-sig").split())
+        missing = tuple(p for p in src.passages if p.origin == "declared"
+                        and " ".join(p.excerpt.split()) not in original)
+        at = datetime.now(UTC)
+        event = SourceStatusEvent(id="SEV-" + uuid4().hex, source=sid, layer="passages_verified",
+            at=at, value="failed" if missing else "verified", missing_passages=missing,
+            review=dict(mode="rule", assessor="verify-passages", at=at,
+                        reason="Missing: " + ", ".join(p.locator for p in missing) if missing
+                        else "Located all declared excerpts in hash-matched content"))
+        self._append(event)
+        return event
+
+    def _append(self, record: Contract):
         from medsci_forge.l2_mechanism import MechanismEdge
         from medsci_forge.l3_hypothesis import HypothesisCard
 
-        if type(record) not in (Source, Claim, MechanismEdge, HypothesisCard, EvidenceStatusEvent):
+        if type(record) not in (Source, Claim, MechanismEdge, HypothesisCard, EvidenceStatusEvent, SourceStatusEvent):
             raise ValueError("unsupported record type")
         record = type(record).model_validate_json(record.canonical())
         source = isinstance(record, Source)
@@ -109,10 +142,14 @@ class Ledger:
             result = self._check("\x00".join(strings(fields)), db)
             if not result.ok:
                 raise ValueError(f"unregistered references: {result}")
+            if isinstance(record, EvidenceStatusEvent) and record.supersedes:
+                previous = self._show(db, record.supersedes)["record"]
+                if previous.get("claim") != record.claim or previous.get("layer") != "editorial" or record.layer != "editorial":
+                    raise ValueError("supersedes must reference an editorial event on the same claim")
             if isinstance(record, Claim):
                 for passage in record.passages:
                     src = self._show(db, passage.source)["record"]
-                    if passage.model_dump() not in src.get("passages", []):
+                    if passage not in Source.model_validate(src).passages:
                         raise ValueError("passage not registered on source")
             db.execute("INSERT INTO records VALUES (?,?,?,?,?)",
                        (record.id, body, digest(body), record.kind if source else None,
@@ -146,12 +183,18 @@ class Ledger:
         view = ClaimView()
         with closing(self.connect()) as db:
             db.execute("BEGIN")
-            events = {}
-            for eid, in db.execute("SELECT id FROM records WHERE id GLOB 'EVT-*' ORDER BY rowid"):
-                event = EvidenceStatusEvent.model_validate(self._show(db, eid)["record"])
-                key = event.claim, event.layer
-                if key not in events or event.at >= events[key].at:
-                    events[key] = event
+            history = {}
+            source_events = {}
+            for eid, in db.execute("SELECT id FROM records WHERE id GLOB 'EVT-*' OR id GLOB 'SEV-*' ORDER BY rowid"):
+                raw = self._show(db, eid)["record"]
+                if eid.startswith("EVT-"):
+                    event = EvidenceStatusEvent.model_validate(raw)
+                    history.setdefault(event.claim, []).append(event)
+                else:
+                    event = SourceStatusEvent.model_validate(raw)
+                    key = event.source, event.layer
+                    if key not in source_events or event.at >= source_events[key].at:
+                        source_events[key] = event
             if ids is None:
                 ids = [r[0] for r in db.execute("SELECT id FROM records WHERE id GLOB 'CLM-*' ORDER BY id")]
             for cid in dict.fromkeys(ids):
@@ -159,19 +202,41 @@ class Ledger:
                 if "evidence_type" not in row:
                     view.excluded[cid] = "legacy_unclassified"
                     continue
-                for layer in ("exists", "supports", "method_checked", "editorial"):
-                    if event := events.get((cid, layer)):
-                        row["status"][layer] = event.value
-                        if layer == "supports":
-                            row["review"] = event.review.model_dump()
+                ignored = {}
+                withdrawal = None
+                for event in sorted(history.get(cid, []), key=lambda e: e.at):
+                    layer = event.layer
+                    if layer == "editorial":
+                        if row["status"].get(layer) == "retracted" and event.value != "retracted":
+                            if not (event.review.mode == "human" and event.review.reason and withdrawal
+                                    and event.supersedes == withdrawal):
+                                ignored[event.id] = "retraction_reversal_unreviewed"
+                                continue
+                        withdrawal = event.id if event.value == "retracted" else None
+                    row["status"][layer] = event.value
+                    if layer == "supports":
+                        row["review"] = event.review.model_dump()
                 claim = Claim.model_validate(row, context={"legacy": True})
-                sources = {sid: self._show(db, sid)["record"] for sid in claim.sources}
-                view.unverified[cid] = [sid for sid, src in sources.items() if src.get("exists","unverified") == "unverified"]
-                if any(src.get("exists") == "unresolved" for src in sources.values()):
+                sources = {sid: Source.model_validate(self._show(db, sid)["record"]) for sid in claim.sources}
+                existence = {sid: event.value if (event := source_events.get((sid, "exists"))) else src.exists
+                             for sid, src in sources.items()}
+                view.unverified[cid] = [sid for sid, state in existence.items() if state == "unverified"]
+                verified = False
+                missing = False
+                for passage in claim.passages:
+                    check = source_events.get((passage.source, "passages_verified"))
+                    if check and passage in check.missing_passages:
+                        missing = True
+                    elif check or passage.origin == "extracted":
+                        verified = True
+                if "unresolved" in existence.values():
                     view.excluded[cid] = "source_unresolved"
-                elif any(p.model_dump() not in sources[p.source].get("passages", []) for p in claim.passages):
+                elif any(p not in sources[p.source].passages for p in claim.passages):
                     view.excluded[cid] = "passage_not_registered"
+                elif missing:
+                    view.excluded[cid] = "passage_unverifiable"
                 view.append(ProjectedClaim.model_validate(
-                    row | dict(exclusion_reason=view.excluded.get(cid), unverified_sources=view.unverified[cid]),
+                    row | dict(ignored_events=ignored, provisional_reasons=[] if verified else ["declared_passage"],
+                               exclusion_reason=view.excluded.get(cid), unverified_sources=view.unverified[cid]),
                     context={"legacy": True}))
         return view

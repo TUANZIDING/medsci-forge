@@ -56,6 +56,8 @@ class EdgeAssessment(Contract):
     excluded: dict[str, str]
     unverified_sources: tuple[str, ...]
     unsigned: tuple[Claim, ...]
+    ignored_events: dict[str, str]
+    provisional_reasons: dict[str, tuple[str, ...]]
 
     @property
     def grade(self):
@@ -78,7 +80,9 @@ class EdgeAssessment(Contract):
     def report(self):
         return dict(grade=self.grade, supporting=[c.id for c in self.supporting],
                     opposing=[c.id for c in self.opposing],
-                    excluded=self.excluded, provisional=bool(self.unverified_sources),
+                    excluded=self.excluded, ignored_events=self.ignored_events,
+                    provisional_reasons={k: list(v) for k,v in self.provisional_reasons.items()},
+                    provisional=bool(self.unverified_sources or self.provisional_reasons),
                     unverified_sources=list(self.unverified_sources), unsigned=[c.id for c in self.unsigned],
                     reason={c.id: [c.evidence_type, c.direction, c.null_class]
                             for c in (*self.supporting, *self.opposing, *self.unsigned)})
@@ -120,7 +124,9 @@ def assess_edge(edge, claims, rules):
         else:
             excluded[c.id] = "non_informative_null" if c.null_class else "undetermined_direction"
     ids = [c.id for c in (*supporting, *opposing, *unsigned)]
-    return EdgeAssessment(supporting=supporting, opposing=opposing, unsigned=unsigned, excluded=excluded,
+    ignored = {eid: reason for c in claims for eid, reason in getattr(c, "ignored_events", {}).items()}
+    reasons = {c.id: c.provisional_reasons for c in claims if c.id in ids and getattr(c, "provisional_reasons", ())}
+    return EdgeAssessment(ignored_events=ignored, provisional_reasons=reasons, supporting=supporting, opposing=opposing, unsigned=unsigned, excluded=excluded,
                           unverified_sources=provisional_sources(claims, ids))
 
 
@@ -130,12 +136,14 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
     roles = {"A_to_M": [], "M_to_Y": [], "rescue": [], "A_to_Y": []}
     differences = {}
     negatives = []
+    ignored = {}
     excluded = {cid: reason for cid, reason in getattr(claims, "excluded", {}).items()
                 if reason == "legacy_unclassified"}
     for c in claims:
         pair = (c.intervened_or_observed, c.readout)
         if not ({*pair, c.upstream} & {a, m, y}):
             continue
+        ignored.update(getattr(c, "ignored_events", {}))
         if reason := exclusion(c, claims):
             excluded[c.id] = reason
             continue
@@ -187,6 +195,8 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
         grade = "insufficient_evidence"
     included = [c.id for group in roles.values() for c in group] + [row["id"] for row in negatives]
     pending = provisional_sources(claims, included)
-    return dict(grade=grade, missing=missing, excluded=excluded, negative_evidence=negatives,
-                direction_check=direction_check, provisional=bool(pending), unverified_sources=pending, claims={role: [c.id for c in rows] for role, rows in roles.items()},
+    reasons = {c.id: list(c.provisional_reasons) for c in claims
+               if c.id in included and getattr(c, "provisional_reasons", ())}
+    return dict(grade=grade, ignored_events=ignored, provisional_reasons=reasons, missing=missing, excluded=excluded, negative_evidence=negatives,
+                direction_check=direction_check, provisional=bool(pending or reasons), unverified_sources=pending, claims={role: [c.id for c in rows] for role, rows in roles.items()},
                 conflicting=conflicts, context_differences=differences)
