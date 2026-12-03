@@ -1,0 +1,13 @@
+{
+  "task": "0001",
+  "round": 0,
+  "verdict": "need_author",
+  "blockers": [],
+  "next_prompt": "",
+  "next_task": "",
+  "author_questions": [
+    "请提供 `.collab/tasks/0001-B2.md` 任务单，需包含：(1) 停机规则的修订内容；(2) 六案 historical 的预算分配细节（总上限 1000，02/05 只做 recent）；(3) 01 案的门槛核定标准（阈值或计算方法）"
+  ],
+  "push_allowed": true,
+  "state_updated": true
+}
