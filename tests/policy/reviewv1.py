@@ -148,3 +148,18 @@ def test_event_timestamp_order(ledger):
         ledger.append(EvidenceStatusEvent(id="EVT-"+eid,claim="CLM-AM",layer="editorial",
             value=value,review=REVIEW,at=at))
     assert edge(*ledger.claims())["excluded"] == {"CLM-AM":"retracted"}
+
+
+def test_unsigned_direct_with_directional_intervention():
+    unsigned = claim(kind="direct_biochemical", direction="undetermined", id="CLM-binding")
+    assert edge(unsigned, claim())["grade"] == "direct"
+    assert edge(unsigned, claim(), claim(direction="decrease", id="CLM-opposite"))["grade"] == "contested"
+
+
+def test_mediation_includes_excluded_legacy_claim():
+    from medsci_forge.l1_ledger.storagev1 import ClaimView
+
+    view = ClaimView()
+    view.excluded["CLM-legacy"] = "legacy_unclassified"
+    result = mediation("A", "M", "Y", Context(**CONTEXT), view, ContextRules())
+    assert result["excluded"] == {"CLM-legacy": "legacy_unclassified"}

@@ -63,7 +63,7 @@ class EdgeAssessment(Contract):
         primary = kinds - {"review_or_secondary"}
         if self.opposing:
             return "contested" if kinds else "contradicted"
-        if "direct_biochemical" in kinds:
+        if "direct_biochemical" in kinds or (self.unsigned and PERTURBATIONS & kinds):
             return "direct"
         if self.unsigned:
             return "direct_unsigned"
@@ -130,7 +130,7 @@ def mediation(a: Text, m: Text, y: Text, context: Context, claims, rules: Contex
     roles = {"A_to_M": [], "M_to_Y": [], "rescue": [], "A_to_Y": []}
     differences = {}
     negatives = []
-    excluded = {}
+    excluded = dict(getattr(claims, "excluded", {}))
     for c in claims:
         pair = (c.intervened_or_observed, c.readout)
         if not ({*pair, c.upstream} & {a, m, y}):
