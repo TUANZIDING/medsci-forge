@@ -100,6 +100,17 @@
         "07/corpus_recent.json": "9ae3c7adcb40d670d537c54de58ca6afcaec4304babdefa66302c036de66ef40",
         "08/corpus_recent.json": "3276cede5e6b52590ec3271c7dea1aeb057937b842403841f6ae8bbdd8ac944c"
       }
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "首次施引请求把分页写进了 URL 路径，属于实现缺陷；原停机规则没有最小分母，导致退避重试的代码永远走不到。本次修订不改变首次停机的判定：404 在新规则下同样会停机。",
+      "terms": "| 名称 | 数值 | 性质 | 出处 | 本任务是否改动 |\n|---|---|---|---|---|\n| 选案预算阈值 | 1,000 | 按阶段 A 估算的 historical 请求量，决定哪些案例做 historical：01/03/04/06/07/08 做；02/05 只做 recent | amendments[2]（已注册） | 不改 |\n| 单案真实请求上限 | 20,000 | 运行时熔断：单案实际发出的 HTTP 请求数（含分页、日期解析和重试）超过此数即停 | 本任务 amendments[4] 新增 | 新增 |\n| 失败率停机线 | 0.4 | 网络失败数 / max(请求数, 20) | 本任务 amendments[4] 新增 | 替换旧规则 |\n\n旧规则（失败数 / 请求数 > 0.4，没有最小分母）照旧记在 v1.0 运行记录中，不删、不改写。\n\n- a) 除 408/429 之外的 HTTP 4xx，以及响应结构不符，记为 implementation_error：立即停止整次运行，不重试，不计入网络失败率。恢复运行前必须先追加修订，并由作者确认。\n  - b) 网络失败（超时、连接错误、5xx、408、429）：最多 3 次尝试，指数退避并遵守 Retry-After。案内停机条件为 failures / max(requests, 20) > 0.4。\n  - c) 单案真实请求数超过 20,000：记 historical_unavailable，原因写 request_ceiling。\n  - d) 单个 PMID 施引获取失败：先只对失败的 PMID 再重试最多 2 轮。仍失败则该案 historical 记为 incomplete 并列出这些 PMID，不冻结排名，不参与任何需要两种排序的对比。禁止把失败的 PMID 移出排名后冻结。\n  - e) 机制边定义（对 recent 和 historical、对八案统一适用）：有向的（主体，正/负号，客体），至少一端是具名分子实体（基因、蛋白、非编码 RNA、代谢物、有明确分子靶点的化合物、具名通路），或者是对这类实体的扰动。同一物种内做别名归一化后去重。两端都不是分子实体的边（暴露→表型、表型→表型）不计。\n  - f) 门槛核定程序：minimum_distinct_edges = 8，不改。按 题名 → 摘要 → 全文（仅开放获取）的顺序逐级扩展，在某一级达到 8 条即停止，记录停在哪一级。全文读完仍少于 8 条记 false。只有题名下界时不得记 false。\n  - g) 计数由两个互相独立的盲化会话分别完成（计数员 A、计数员 B）。只有两人都判为 ≥8，或者两人都判为 <8，才算定论。两人结论不一致时，列出分歧的边，交作者裁定，计数员不得自行协商。\n  - h) preserved_records：写入冻结运行记录v1.0.json、阶段B语料冻结报告v1.0.md、近期语料边核对v1.0.tsv 的 SHA-256。",
+      "preserved_records": {
+        "eval/retro_cases/冻结运行记录v1.0.json": "c237e08097650d0b706218970118d8e511429f4a6bbd80b6d95bf19c7486e438",
+        "eval/retro_cases/语料冻结报告v1.0.md": "c2e8f1a49c6ea3881a5fbc58ff70f0ee6ab4c9fb029f5001e7d9edde5377c897",
+        "eval/retro_cases/近期语料边核对v1.0.tsv": "cf598c9fcc9b7acf1ff7ce9bbdc4b21f79b4ba98e310a6b7fb2d74498049cc9c"
+      },
+      "files": {}
     }
   ]
 }
