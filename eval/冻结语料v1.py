@@ -1,4 +1,5 @@
 """Stage B transport. The guarded child derives queries; this coordinator uses no answers."""
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
@@ -45,6 +46,10 @@ def guard_coordinator():
     sys.addaudithook(audit)
 
 
+class ImplementationError(Exception):
+    pass
+
+
 class CaseStopped(Exception):
     pass
 
@@ -66,21 +71,31 @@ class Transport:
             self.stats["cache_hits"] += 1
             return json.loads(path.read_bytes())
         for attempt in range(3):
+            if self.stats["requests"] >= 20000:
+                raise CaseStopped("request_ceiling")
             with LOCK:
                 time.sleep(max(0., last_request + .5 - time.monotonic()))
                 last_request = time.monotonic()
             self.stats["requests"] += 1
+            if "query" in params and params["query"].startswith("(SRC:"):
+                self.stats["date_requests"] += 1
             try:
                 with urlopen(url, context=TLS, timeout=60) as response:
                     raw = response.read()
                 data = json.loads(raw)
+                if not isinstance(data, dict):
+                    raise ImplementationError("Unexpected response envelope")
                 if "errCode" in data:
                     raise ValueError(str(data["errMsg"]))
-            except (OSError,ValueError) as exc:
+            except ValueError as exc:
+                raise ImplementationError("Malformed provider response") from exc
+            except OSError as exc:
+                if isinstance(exc, HTTPError) and 400 <= exc.code < 500 and exc.code not in (408,429):
+                    raise ImplementationError(f"HTTP {exc.code}") from exc
                 self.stats["failures"] += 1
                 if isinstance(exc, HTTPError) and exc.code == 429:
                     self.stats["http429"] += 1
-                if self.stats["failures"] / self.stats["requests"] > .4:
+                if self.stats["failures"] / max(self.stats["requests"], 20) > .4:
                     raise CaseStopped(f"Failure rate >40%: {exc}") from exc
                 if attempt == 2:
                     raise
@@ -89,6 +104,8 @@ class Transport:
                     delay = exc.headers.get("Retry-After","")
                     if delay.isdigit():
                         backoff = max(backoff,int(delay))
+                    elif delay:
+                        backoff = max(backoff,parsedate_to_datetime(delay).timestamp()-time.time())
                 time.sleep(backoff)
             else:
                 path.write_bytes(raw)
@@ -164,6 +181,69 @@ def resolve_dates(net, identities, known):
         if any(k not in known for k in batch):
             raise ValueError("Missing first publication date of citing work")
 
+EXPECTED = {"01":8, "03":124, "04":695, "06":262, "07":936, "08":159}
+
+
+def freeze_historical(net, rows, common, info):
+    known = {("MED", pid): day for pid, day in rows.items()}
+    scores = {}
+    for round_number in range(3):
+        for pid in sorted(rows.keys() - scores.keys(), key=int):
+            try:
+                ids, pages, truncated = citation_pages(net, pid)
+                resolve_dates(net, ids, known)
+            except OSError as exc:
+                info["unavailable"][pid] = {"citations_unavailable":True, "reason":type(exc).__name__}
+                continue
+            info["unavailable"].pop(pid, None)
+            if truncated:
+                info["truncated"][pid] = {"citations_truncated":True, "pages":pages, "seen":len(ids)}
+            scores[pid] = {key:known[key] for key in ids}
+        if not info["unavailable"]:
+            break
+    if info["unavailable"]:
+        info["status"] = "incomplete"
+        return
+    cutoff = common["cutoff"]
+    ordered = rank(rows.items(), cutoff, "historical", scores)
+    records = [{"pmid":pid, "firstPublicationDate":rows[pid],
+                "pre_cutoff_citations":sum(day <= cutoff for day in scores[pid].values()),
+                **info["truncated"].get(pid, {})} for pid in ordered]
+    write(net.folder/"corpus_historical.json", dict(common, mode="historical", records=records,
+          sort_key="pre_cutoff_citations DESC, numeric PMID ASC", citations_truncated=info["truncated"],
+          citations_unavailable={}))
+    info.update(status="complete", frozen={"historical":len(records)})
+
+
+def attempt_two(case):
+    cache = CACHE / case
+    status = cache/"status_attempt2.json"
+    if status.exists():
+        raise SystemExit(f"{case} already has a second attempt")
+    net = Transport(cache)
+    info = {"case":case, "truncated":{}, "unavailable":{}}
+    try:
+        query = subprocess.check_output([sys.executable,str(EVAL/"record.py"),case],text=True).rstrip("\n")
+        cutoff = json.loads((ROOT/case/"input.json").read_bytes())["cutoff"]
+        rows = candidates(net, query)
+        info.update(eligible=len(rows), index_drift=len(rows)!=EXPECTED[case])
+        write(cache/"eligible-v2.json", rows)
+        common = dict(query=query,query_sha256=hashlib.sha256(query.encode()).hexdigest(),limit=60,
+                      execution_date=datetime.now(timezone.utc).isoformat(),cutoff=cutoff)
+        freeze_historical(net, rows, common, info)
+    except CaseStopped as exc:
+        info.update(status="historical_unavailable", reason=str(exc))
+    except (ValueError, KeyError, TypeError, ImplementationError) as exc:
+        info.update(status="implementation_error", reason=f"{type(exc).__name__}: {exc}")
+        raise ImplementationError(info["reason"]) from exc
+    except OSError as exc:
+        info.update(status="incomplete", reason=type(exc).__name__)
+    finally:
+        info["stats"] = dict(net.stats)
+        write(status, info)
+        print(case, info.get("status"), net.stats, flush=True)
+
+
 def run(case):
     folder = ROOT / case
     cache = CACHE / case
@@ -228,5 +308,9 @@ if __name__=="__main__":
     if not os.environ.get("NCBI_EMAIL","").strip():
         raise SystemExit("NCBI_EMAIL is required")
     guard_coordinator()
+    if sys.argv[1:] == ["--historical-only"]:
+        for case in EXPECTED:
+            attempt_two(case)
+        sys.exit(0)
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(run,[f"{i:02}" for i in range(1,9)]))

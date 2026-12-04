@@ -116,20 +116,65 @@ def test_citation_cap_reports_lower_bound():
     assert len(identities) == 20
 
 
-def test_case_failure_limit_precedes_retry(tmp_path, monkeypatch):
+def transport_fixture(tmp_path, monkeypatch, outcomes):
+    from io import BytesIO
     from urllib.error import HTTPError
-
     worker = runpy.run_path(str(EVAL / "冻结语料v1.py"))
     net = worker["Transport"](tmp_path)
+    events = iter(outcomes)
 
-    def limited(*args, **kwargs):
-        raise HTTPError("fixture", 429, "rate limited", {}, None)
+    def reply(*args, **kwargs):
+        status = next(events)
+        if status != 200:
+            raise HTTPError("fixture", status, "test response", {}, None)
+        return BytesIO(b'{"hitCount":0,"resultList":{"result":[]}}')
 
-    monkeypatch.setitem(net.get.__globals__, "urlopen", limited)
+    monkeypatch.setitem(net.get.__globals__, "urlopen", reply)
+    monkeypatch.setattr(worker["time"], "sleep", lambda _: None)
+    return worker, net
+
+
+def test_rate_limit_recovers(tmp_path, monkeypatch):
+    _, net = transport_fixture(tmp_path, monkeypatch, [429, 200])
+    assert net.get("search")["hitCount"] == 0
+    assert (net.stats["requests"], net.stats["failures"]) == (2, 1)
+
+
+def test_404_is_implementation_error(tmp_path, monkeypatch):
+    worker, net = transport_fixture(tmp_path, monkeypatch, [404])
+    with pytest.raises(worker["ImplementationError"]):
+        net.get("search")
+    assert net.stats["failures"] == 0 and not list(tmp_path.iterdir())
+
+
+def test_case_failure_limit_precedes_retry(tmp_path, monkeypatch):
+    worker, net = transport_fixture(tmp_path, monkeypatch, [503] * 9)
+    for _ in range(2):
+        with pytest.raises(OSError):
+            net.get("search")
     with pytest.raises(worker["CaseStopped"], match="40%"):
-        net.get("search", query="fixture")
-    assert net.stats == {"requests": 1, "failures": 1, "http429": 1}
-    assert not list(tmp_path.iterdir())
+        net.get("search")
+    assert net.stats["failures"] == net.stats["requests"] == 9
+
+
+def test_case_request_ceiling(tmp_path, monkeypatch):
+    worker, net = transport_fixture(tmp_path, monkeypatch, [])
+    net.stats["requests"] = 20000
+    with pytest.raises(worker["CaseStopped"], match="request_ceiling"):
+        net.get("search")
+    assert net.stats["requests"] == 20000
+
+
+def test_unavailable_pmid_prevents_freeze(tmp_path, monkeypatch):
+    worker, net = transport_fixture(tmp_path, monkeypatch, [])
+    fn = worker["freeze_historical"]
+    def unavailable(*args):
+        raise OSError("offline")
+    monkeypatch.setitem(fn.__globals__, "citation_pages", unavailable)
+    status = {"unavailable": {}, "truncated": {}}
+    fn(net, {"42":"2001-01-01"}, {"cutoff":"2002-01-01"}, status)
+    assert status["status"] == "incomplete" and "42" in status["unavailable"]
+    assert not (tmp_path / "corpus_historical.json").exists()
 
 
 def test_recent_frontier_includes_all_cutoff_date_ties():
