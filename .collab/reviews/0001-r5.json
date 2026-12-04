@@ -1,0 +1,22 @@
+{
+  "task": "0001",
+  "round": 5,
+  "verdict": "need_author",
+  "blockers": [
+    {
+      "id": "tls-config-rerun-policy",
+      "what": "TLS 验证失败导致 01、03、04 停机；AUTHOR_GATE.md 要求作者裁定是否允许：保留失败记录、系统 CA 预检后重跑 01/03、续跑 04；该政策超出原 amendments[4] 授权范围",
+      "evidence": "AUTHOR_GATE.md 第 7-8 行明确请求作者裁定三项政策（TLS 预检、重跑范围、计数汇总）",
+      "required_test": "作者确认是否采纳上述三项政策，或提出替代方案"
+    }
+  ],
+  "next_prompt": "作者确认后，将根据裁定重跑指定案例（01、03、04 或其他）；pending: 06、07、08 未启动；待有可冻结的历史语料后追加 amendments[5]",
+  "next_task": "",
+  "author_questions": [
+    "是否允许保留已发生的 TLS 失败及停机记录（01：9 失败，03：9 失败，04：8 失败手动中止）？",
+    "是否允许在系统 CA 预检后重跑已熔断的 01、03，并续跑 04 的剩余额度？",
+    "计数汇总是否应包含中断前的全部真实请求（即不覆盖第二次尝试重新开始计数）？"
+  ],
+  "push_allowed": true,
+  "state_updated": false
+}
