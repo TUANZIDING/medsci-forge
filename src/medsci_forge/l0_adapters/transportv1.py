@@ -1,6 +1,7 @@
 """Provider transport and offline replay of locally recorded responses."""
 from base64 import b64decode, b64encode
 from collections import Counter
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 import hashlib
@@ -118,12 +119,19 @@ class Recording:
 
 
 def fetch_into(ledger, adapter, query, transport):
+    if transport.live and adapter == "pubmed" and not os.environ.get("NCBI_EMAIL", "").strip():
+        raise ValueError("NCBI_EMAIL is required")
     if adapter == "hpa":
-        if urlsplit(query["source_url"]).hostname != "www.proteinatlas.org":
+        origin = urlsplit(query["source_url"])
+        if origin.scheme != "https" or origin.netloc != "www.proteinatlas.org":
             raise ValueError("official HPA source URL required")
         date.fromisoformat(query["download_date"])
     results = ADAPTERS[adapter].fetch(query,transport)
     for result in results:
+        if transport.live:
+            method = "local dataset file" if adapter == "hpa" else "provider API"
+            source = result.source.model_copy(update={"acquisition_method":method})
+            result = replace(result, source=source)
         ledger.ingest(result)
     return {"outcomes":[r.outcome for r in results], "sources":[r.source.id for r in results],
             "stats":dict(transport.stats)}

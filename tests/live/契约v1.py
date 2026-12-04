@@ -40,3 +40,11 @@ def test_fixed_queries_against_independent_entities():
     if not path.is_file():
         pytest.skip("未取得独立的原八案和 C2 禁用实体清单")
     check(QUERIES,json.loads(path.read_bytes()))
+
+
+def test_hpa_request_binds_download_provenance():
+    from medsci_forge.l0_adapters import atlasv1
+    q = dict(gene="gene", level="tissue", sha256="a"*64, file="rna.tsv",
+             source_url="https://www.proteinatlas.org/download/test.tsv",download_date="2025-01-01")
+    _, params = atlasv1.request(q)
+    assert params["source_url"] == q["source_url"] and params["download_date"] == q["download_date"]

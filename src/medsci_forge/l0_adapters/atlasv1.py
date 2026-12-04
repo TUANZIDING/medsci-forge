@@ -26,7 +26,10 @@ def parse(query, raw):
 
 
 def request(query):
-    return query["file"], {k: query[k] for k in ("sha256", "gene", "level")}
+    params = {k: query[k] for k in ("sha256", "gene", "level")}
+    if "source_url" in query or "download_date" in query:
+        params.update(source_url=query["source_url"], download_date=query["download_date"])
+    return query["file"], params
 
 
 def fetch(query, transport, cache=None):
