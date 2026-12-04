@@ -1,0 +1,11 @@
+{
+  "task": "0001",
+  "round": 4,
+  "verdict": "accept",
+  "blockers": [],
+  "next_prompt": "",
+  "next_task": "联网重跑（attempt_two）和双人盲化计边继续进行中；完成后第 4 步提交 amendments[5]；完成第 5 步后停点 B2",
+  "author_questions": [],
+  "push_allowed": true,
+  "state_updated": false
+}
