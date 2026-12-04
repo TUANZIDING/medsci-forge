@@ -1,0 +1,11 @@
+{
+  "task": "0001",
+  "round": 0,
+  "verdict": "accept",
+  "blockers": [],
+  "next_prompt": "",
+  "next_task": "",
+  "author_questions": [],
+  "push_allowed": true,
+  "state_updated": true
+}
