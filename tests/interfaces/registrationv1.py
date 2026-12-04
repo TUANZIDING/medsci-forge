@@ -60,14 +60,14 @@ def test_citation_paging_uses_query_parameters_and_actual_page_size():
         def get(self, route, *, page, pageSize):
             assert route == "MED/42/citations"
             assert pageSize == 1000
-            rows = ["1", "2"] if page == 1 else ["2"]
+            rows = ["1", "2"] if page == 1 else ["3"]
             return {
-                "request": {"offSet": (page - 1) * 2, "pageSize": 2},
+                "request": {"offSet": page - 1, "pageSize": 2},
                 "hitCount": 3,
                 "citationList": {"citation": [{"source": "MED", "id": key} for key in rows]},
             }
 
-    assert read_pages(Transport(), "42") == ({("MED", "1"), ("MED", "2")}, 2, False)
+    assert read_pages(Transport(), "42") == ({("MED", "1"), ("MED", "2"), ("MED", "3")}, 2, False)
 
 
 @pytest.mark.parametrize("name", ["probe.json", "corpus_query_v2.json", "answer_v2.json", "answer_v3.json"])
@@ -209,3 +209,25 @@ Path(sys.argv[2]).read_bytes()
     result = subprocess.run([sys.executable, "-c", script, str(EVAL / worker), str(file)],
                             capture_output=True, text=True)
     assert result.returncode and "PermissionError" in result.stderr
+
+
+def test_tls_requires_trusted_ca():
+    import ssl
+    tls = runpy.run_path(str(EVAL/"冻结语料v1.py"))["TLS"]
+    assert tls.verify_mode == ssl.CERT_REQUIRED and tls.check_hostname
+    assert tls.cert_store_stats()["x509_ca"] > 0
+
+
+def test_citations_zero_based_page_number_and_unique_total():
+    pages = runpy.run_path(str(EVAL/"冻结语料v1.py"))["citation_pages"]
+    class Provider:
+        duplicate = False
+        def get(self, route, *, page, pageSize):
+            ids = ["11","12"] if page == 1 else ["12" if self.duplicate else "13"]
+            return {"request":{"offSet":page-1,"pageSize":2},"hitCount":3,
+                    "citationList":{"citation":[{"source":"MED","id":i} for i in ids]}}
+    provider = Provider()
+    assert pages(provider,"42") == ({("MED","11"),("MED","12"),("MED","13")},2,False)
+    provider.duplicate = True
+    with pytest.raises(ValueError,match="unique"):
+        pages(provider,"42")

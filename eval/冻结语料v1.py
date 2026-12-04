@@ -24,7 +24,9 @@ CACHE = EVAL.parent / ".retro-cache" / "freeze-b"
 BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
 LOCK = Lock()
 last_request = 0.
-TLS = ssl.create_default_context()
+TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").is_file() else None)
+if not TLS.cert_store_stats()["x509_ca"]:
+    raise RuntimeError("TLS requires a trusted CA bundle")
 
 def guard_coordinator():
     allowed = {ROOT / f"{i:02}" / "input.json" for i in range(1, 9)}
@@ -154,6 +156,8 @@ def recent_frontier(net, query, limit=60):
 
 def citation_pages(net, pmid):
     citing = set()
+    seen_rows = 0
+    total = None
     for page in range(1,21):
         data = net.get(f"MED/{pmid}/citations", page=page, pageSize=1000)
         hits = data["hitCount"]
@@ -161,9 +165,14 @@ def citation_pages(net, pmid):
         citing.update((r["source"], r["id"]) for r in batch)
         request = data["request"]
         start, size = request["offSet"], request["pageSize"]
-        if size <= 0 or start != (page - 1) * size or len(batch) != min(size, max(0, hits - start)):
+        if total is None:
+            total = hits
+        if hits != total or size <= 0 or start != page - 1 or len(batch) != min(size, hits - seen_rows):
             raise ValueError("Incomplete or inconsistent citation pagination")
-        if start + len(batch) >= hits:
+        seen_rows += len(batch)
+        if seen_rows == hits:
+            if len(citing) != hits:
+                raise ValueError("unique citing records differ from hitCount")
             return citing, page, False
         if not batch:
             raise ValueError("Missing citation page")
@@ -218,9 +227,16 @@ def freeze_historical(net, rows, common, info):
 def attempt_two(case):
     cache = CACHE / case
     status = cache/"status_attempt2.json"
-    if status.exists():
-        raise SystemExit(f"{case} already has a second attempt")
     net = Transport(cache)
+    previous = {}
+    if status.exists():
+        if case not in {"01","03","04","06"}:
+            raise SystemExit(f"{case} already attempted")
+        previous = json.loads(status.read_bytes())["stats"]
+        net.stats.update(previous)
+        status = cache/"status_attempt3.json"
+        if status.exists():
+            raise SystemExit(f"{case} already has a third attempt")
     info = {"case":case, "truncated":{}, "unavailable":{}}
     try:
         query = subprocess.check_output([sys.executable,str(EVAL/"record.py"),case],text=True).rstrip("\n")
@@ -240,6 +256,7 @@ def attempt_two(case):
         info.update(status="incomplete", reason=type(exc).__name__)
     finally:
         info["stats"] = dict(net.stats)
+        info["previous_attempt_stats"] = previous
         write(status, info)
         print(case, info.get("status"), net.stats, flush=True)
 
