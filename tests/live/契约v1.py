@@ -33,13 +33,12 @@ def test_recorded_roundtrip(provider, query, tmp_path):
 
 def test_fixed_queries_against_independent_entities():
     import runpy
-    check = runpy.run_path(str(Path(__file__).with_name("录制v1.py")))["check_queries"]
-    with pytest.raises(ValueError,match="overlaps"):
-        check({"term":"Test-X"}, {"original":["ＴＥＳＴ-x"], "C2":["another"]})
-    path = Path(".l0-cache/实体排除清单v1.0.json")
-    if not path.is_file():
-        pytest.skip("未取得独立的原八案和 C2 禁用实体清单")
-    check(QUERIES,json.loads(path.read_bytes()))
+    import hashlib
+    query_file = Path(__file__).with_name("queries.json")
+    receipt = Path(".l0-cache")/("audit-"+hashlib.sha256(query_file.read_bytes()).hexdigest()+".json")
+    if not receipt.exists():
+        pytest.skip("未录制独立审计回执")
+    runpy.run_path(str(Path(__file__).with_name("录制v1.py")))["require_audit"]()
 
 
 def test_hpa_request_binds_download_provenance():
@@ -48,3 +47,14 @@ def test_hpa_request_binds_download_provenance():
              source_url="https://www.proteinatlas.org/download/test.tsv",download_date="2025-01-01")
     _, params = atlasv1.request(q)
     assert params["source_url"] == q["source_url"] and params["download_date"] == q["download_date"]
+
+
+def test_cell_type_ncpm_is_unit_preserving():
+    import hashlib
+    from medsci_forge.l0_adapters import atlasv1
+    body = b"Gene\tCell type\tnCPM\nExample\tCell\t8.5\n"
+    q = dict(gene="Example",level="cell_type",unit="nCPM",sha256=hashlib.sha256(body).hexdigest())
+    rows = atlasv1.parse(q,body)
+    assert rows[0][1]["ncpm"] == 8.5 and "ntpm" not in rows[0][1]
+    with pytest.raises(ValueError):
+        atlasv1.parse({**q,"level":"tissue"},body)

@@ -7,6 +7,7 @@ from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import ssl
 from tempfile import NamedTemporaryFile
@@ -123,7 +124,7 @@ def fetch_into(ledger, adapter, query, transport):
         raise ValueError("NCBI_EMAIL is required")
     if adapter == "hpa":
         origin = urlsplit(query["source_url"])
-        if origin.scheme != "https" or origin.netloc != "www.proteinatlas.org":
+        if origin.scheme != "https" or not re.fullmatch(r"(?:www|v[0-9]+)\.proteinatlas\.org", origin.netloc):
             raise ValueError("official HPA source URL required")
         date.fromisoformat(query["download_date"])
     results = ADAPTERS[adapter].fetch(query,transport)
