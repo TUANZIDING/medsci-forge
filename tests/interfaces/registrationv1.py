@@ -231,3 +231,10 @@ def test_citations_zero_based_page_number_and_unique_total():
     provider.duplicate = True
     with pytest.raises(ValueError,match="unique"):
         pages(provider,"42")
+
+
+def test_engineering_queries_pass_independent_answer_audit():
+    audit = subprocess.run([sys.executable, str(EVAL / "查询条目审计v1.py")],
+                           capture_output=True, text=True, check=True)
+    import json
+    assert json.loads(audit.stdout) == {"passed": True, "entries": []}
