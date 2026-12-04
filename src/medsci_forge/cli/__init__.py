@@ -8,6 +8,7 @@ import sys
 from medsci_forge.l1_ledger import Entity, Claim, Context, Source, EvidenceStatusEvent, SourceStatusEvent
 from medsci_forge.l2_mechanism import MechanismEdge
 from medsci_forge.policy import ContextRules, mediation
+from medsci_forge.l0_adapters.transportv1 import ADAPTERS, MissingRecording, Recording, fetch_into
 from medsci_forge.l0_adapters.literaturev1 import verify
 from medsci_forge.l0_adapters.cachev1 import LiteratureCache
 from xml.etree.ElementTree import ParseError
@@ -36,6 +37,10 @@ def main(argv=None):
             assess.add_argument("--context", required=True, type=Path)
             assess.add_argument("--rules", type=Path)
         if name == "source":
+            fetch = subs.add_parser("fetch")
+            fetch.add_argument("adapter", choices=ADAPTERS)
+            fetch.add_argument("query", type=Path)
+            fetch.add_argument("--live", action="store_true")
             passages = subs.add_parser("verify-passages")
             passages.add_argument("id")
             passages.add_argument("file", type=Path)
@@ -62,6 +67,9 @@ def main(argv=None):
             raw = ledger.show(args.id)["record"]
             raw.pop("confidence", None)  # phase-0 metadata cannot confer a grade
             result = MechanismEdge.model_validate(raw).assess(ledger, rules).report()
+        elif args.command == "fetch":
+            result = fetch_into(ledger, args.adapter, json.loads(args.query.read_bytes()),
+                                Recording(args.adapter,args.live))
         elif args.command == "verify":
             result = verify(args.identifier, live=args.live, cache=LiteratureCache(str(args.db) + ".cache.sqlite"))
             if source := result["source"]:
@@ -90,6 +98,6 @@ def main(argv=None):
             result = ledger.show(record.id)
         print(json.dumps(result, ensure_ascii=False))
         return 0
-    except (ValueError, OSError, sqlite3.Error, ParseError) as exc:
+    except (MissingRecording, ValueError, OSError, sqlite3.Error, ParseError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

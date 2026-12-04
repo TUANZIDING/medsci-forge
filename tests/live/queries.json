@@ -1,0 +1,7 @@
+{
+  "pubmed": [{"term":"hemoglobin subunit beta", "end":"2023-12-31"}, {"term":"hemoglobin subunit alpha", "end":"2023-12-31"}],
+  "europepmc": [{"term":"hemoglobin subunit beta", "end":"2023-12-31"}, {"term":"hemoglobin subunit alpha", "end":"2023-12-31"}],
+  "omnipath": [{"subject":"P04637","resource":"SIGNOR"}, {"subject":"P00533","resource":"SIGNOR"}],
+  "opentargets": [{"term":"HBB"}, {"term":"HBA1"}],
+  "hpa": [{"gene":"ENSG00000244734","level":"tissue"}, {"gene":"ENSG00000206172","level":"cell_type"}]
+}

@@ -1,7 +1,7 @@
 # MedSci Forge 第一阶段
 
 ```text
-CLI ──► L1 账本 ◄── L0 来源适配（预留）
+CLI ──► L1 账本 ◄── L0 五个来源适配器与录制回放
          │ 已登记的 Source、Claim
          ▼
         L2 机制边 ──► L3 候选、评分、反方意见、作者裁决
@@ -12,7 +12,7 @@ policy 共用规则       eval 回归评估       domain_packs 领域配置
 MCP stdio 空壳（只提供握手、ping 和空工具列表）
 ```
 
-L0 将来处理外部获取。L1 保存来源、定位片段、论断、记录指纹，并提供只追加存储与引用校验。L2 用带背景和极性的边表达关系。L3 声明候选及裁决契约。L4、L5、policy、eval 为扩展位置。当前可执行的不变量在契约和账本内。Codex 只转交输入与输出。
+L0 对 PubMed、Europe PMC、OmniPath、Open Targets 提供 HTTP 传输和本地回放，HPA 读取作者下载的表格。CLI 使用 Ledger.ingest 校验请求和原始字节，再写入来源与事实。线上契约的核验进度见工程线报告。L1 保存来源、定位片段、论断、记录指纹，并提供只追加存储与引用校验。L2 用带背景和极性的边表达关系。L3 声明候选及裁决契约。policy 已支持证据分级、方向和背景匹配。L4、L5 仍为扩展位置。当前可执行的不变量在契约和账本内。Codex 只转交输入与输出。
 
 层间传递经验证的契约或登记编号。分值为 0–5 整数，五项独立。存储顺序为 Source → Claim → MechanismEdge → HypothesisCard；后两者通过 Python API 写入。推荐集交付前调用 Ledger.validate_recommendation；作者裁决通过 HumanDecision.matches 与完整集合比对。正文和评审接入时须逐段调用 check_text 并拒绝失败结果。
 
