@@ -1,0 +1,13 @@
+{
+  "task": "0001",
+  "round": 0,
+  "verdict": "accept",
+  "blockers": [],
+  "next_prompt": "",
+  "next_task": "等待作者提供或确认 0001-B2 任务单后执行下一任务",
+  "author_questions": [
+    "请提供 `.collab/tasks/0001-B2.md` 任务单（原件或确认采用网页版本）"
+  ],
+  "push_allowed": true,
+  "state_updated": true
+}
